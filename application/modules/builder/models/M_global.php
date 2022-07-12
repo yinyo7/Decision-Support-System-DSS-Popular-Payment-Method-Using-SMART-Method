@@ -41,7 +41,7 @@ class M_global extends CI_Model
 
         if (isset($_POST['order'])) // here order processing
         {
-            $this->db->order_by($params['select'][$_POST['order']['0']['column']], $_POST['order']['0']['dir']);
+            $this->db->order_by($params['order'][$_POST['order']['0']['column']], $_POST['order']['0']['dir']);
         } else if (isset($this->order)) {
             $order = $this->order;
             $this->db->order_by(key($order), $order[key($order)]);
@@ -80,7 +80,7 @@ class M_global extends CI_Model
 
         if (isset($_POST['order'])) // here order processing
         {
-            $this->db->order_by($params['select'][$_POST['order']['0']['column']], $_POST['order']['0']['dir']);
+            $this->db->order_by($params['order'][$_POST['order']['0']['column']], $_POST['order']['0']['dir']);
         } else if (isset($this->order)) {
             $order = $this->order;
             $this->db->order_by(key($order), $order[key($order)]);

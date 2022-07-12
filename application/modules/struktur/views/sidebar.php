@@ -39,29 +39,55 @@
                     <a href="#" class="nav-link">
                         <i class="nav-icon fas fa-tachometer-alt"></i>
                         <p>
-                            Starter Pages
+                            Dashboard
                             <i class="right fas fa-angle-left"></i>
                         </p>
                     </a>
                     <ul class="nav nav-treeview">
                         <li class="nav-item">
                             <a href="#" class="nav-link">
-                                <i class="far fa-circle nav-icon"></i>
+                                <i class="fas fa-circle nav-icon"></i>
                                 <p>Active Page</p>
                             </a>
                         </li>
                         <li class="nav-item">
                             <a href="#" class="nav-link">
-                                <i class="far fa-circle nav-icon"></i>
+                                <i class="fas fa-circle nav-icon"></i>
                                 <p>Inactive Page</p>
                             </a>
                         </li>
                     </ul>
                 </li>
 
-                <li class="nav-item menu-open">
-                    <a href="#" class="nav-link active">
-                        <i class="nav-icon fas fa-circle"></i>
+                <li class="nav-item">
+                    <a href="#" class="nav-link">
+                        <i class="nav-icon fas fa-asterisk"></i>
+                        <p>
+                            Transaksi
+                            <i class="right fas fa-angle-left"></i>
+                        </p>
+                    </a>
+                    <ul class="nav nav-treeview">
+                        <li class="nav-item">
+                            <a href="#" class="nav-link">
+                                <i class="fas fa-briefcase nav-icon"></i>
+                                <p>Simpanan</p>
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a href="<?= site_url('master_data/transaction_type'); ?>" class="nav-link">
+                                <i class="fas fa-hand-holding-medical nav-icon"></i>
+                                <p>Pinjaman</p>
+                            </a>
+                        </li>
+
+                    </ul>
+                </li> <!-- Transaksi -->
+
+                <li class="nav-item">
+                    <a href="#" class="nav-link">
+                        <i class="nav-icon fas fa-stream"></i>
                         <p>
                             Master Data
                             <i class="right fas fa-angle-left"></i>
@@ -70,14 +96,14 @@
                     <ul class="nav nav-treeview">
                         <li class="nav-item">
                             <a href="#" class="nav-link">
-                                <i class="far fa-circle nav-icon"></i>
+                                <i class="fas fa-caret-right nav-icon"></i>
                                 <p>Struktur Organisasi</p>
                             </a>
                         </li>
 
                         <li class="nav-item">
-                            <a href="<?= site_url('master_data/transaction_type'); ?>" class="nav-link active">
-                                <i class="far fa-circle nav-icon"></i>
+                            <a href="<?= site_url('master_data/transaction_type'); ?>" class="nav-link <?= am('transaction_type'); ?>">
+                                <i class="fas fa-caret-right nav-icon"></i>
                                 <p>Jenis Transaksi</p>
                             </a>
                         </li>

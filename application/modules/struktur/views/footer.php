@@ -19,6 +19,13 @@
 </footer>
 </div>
 <!-- ./wrapper -->
+
+<!-- For active menu -->
+<script type="text/javascript">
+    var r = $("a.nav-link.active").parent().parent().parent();
+    r.addClass("menu-open");
+    r.children().addClass("active");
+</script>
 </body>
 
 </html>
