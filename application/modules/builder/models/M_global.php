@@ -95,4 +95,45 @@ class M_global extends CI_Model
         $this->db->from($params['table']);
         return $this->db->count_all_results();
     }
+
+    function delete($param)
+    {
+        /* USAGE
+            $param = array(
+                "table" => "table_name",
+                "where" => array(
+                    "id" => 1
+                )
+            );
+
+            $this->m_global->delete($param);
+        */
+
+        foreach ($param['where'] as $field => $value) {
+            $this->db->where($field, $value);
+        }
+
+        $this->db->delete($param['table']);
+    }
+
+    function update($param)
+    {
+        /* USAGE
+            $param = array(
+                "table" => "table_name",
+                "data" => $data
+                "where" => array(
+                    "id" => 1
+                )
+            );
+
+            $this->m_global->update($param);
+        */
+
+        foreach ($param['where'] as $field => $value) {
+            $this->db->where($field, $value);
+        }
+
+        $this->db->update($param['table'], $param['data']);
+    }
 }
