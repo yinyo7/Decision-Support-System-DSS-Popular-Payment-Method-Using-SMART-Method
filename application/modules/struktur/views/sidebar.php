@@ -14,7 +14,7 @@
                 <img src="<?= base_url(); ?>assets/dist/img/user2-160x160.jpg" class="img-circle elevation-2" alt="User Image">
             </div>
             <div class="info">
-                <a href="#" class="d-block">Alexander Pierce</a>
+                <a href="#" class="d-block"><?= $this->session->userdata('name'); ?></a>
             </div>
         </div>
 
@@ -93,10 +93,10 @@
                             <i class="right fas fa-angle-left"></i>
                         </p>
                     </a>
-                    <ul class="nav nav-treeview">
+                    <ul class="nav">
                         <li class="nav-item">
-                            <a href="#" class="nav-link">
-                                <i class="fas fa-caret-right nav-icon"></i>
+                            <a href="<?= site_url('master_data/struktur_organisasi') ?>" class="nav-link">
+                                <i class="far fa-circle nav-icon"></i>
                                 <p>Struktur Organisasi</p>
                             </a>
                         </li>
@@ -107,9 +107,17 @@
                                 <p>Jenis Transaksi</p>
                             </a>
                         </li>
-
                     </ul>
-                </li> <!-- Master Data -->
+                </li>
+                <li class="nav-item">
+                    <a href="<?= base_url('login/logout'); ?>" class="nav-link">
+                        <i class="nav-icon fas fa-sign-out-alt"></i>
+                        <p>
+                            sign-out
+                        </p>
+                    </a>
+                </li>
+                <!-- Master Data -->
             </ul>
         </nav>
         <!-- /.sidebar-menu -->
