@@ -7,12 +7,18 @@ class Login extends CI_Controller
     function __construct()
     {
         parent::__construct();
+
         $this->load->model('m_login');
         $this->load->library('form_validation');
     }
 
     public function index()
     {
+        if ($this->session->userdata('logged_in')) {
+            redirect(site_url('dashboard'));
+            exit();
+        }
+
         $this->form_validation->set_rules('username', 'Username', 'trim|required');
         $this->form_validation->set_rules('password', 'Password', 'trim|required');
 
@@ -36,14 +42,15 @@ class Login extends CI_Controller
         $user = $this->m_login->cek_data_login("tbl_user", $where)->row_array();
 
         if ($user) {
-            if (password_verify($password, $user['password'])) {
+            if (md5($password) == $user['password']) {
                 $data = [
+                    'logged_in' => true,
                     'id' => $user['id'],
                     'username' => $user['username'],
                     'name' => $user['name']
                 ];
                 $this->session->set_userdata($data);
-                redirect('anggota');
+                redirect('dashboard');
             } else {
                 $this->session->set_flashdata('message', '<div class="alert alert-danger" role="alert">
                 Password yang anda masukan salah</div>');
@@ -54,8 +61,7 @@ class Login extends CI_Controller
 
     public function logout()
     {
-        $this->session->unset_userdata('username');
-        $this->session->unset_userdata('status');
+        $this->session->sess_destroy();
 
         $this->session->set_flashdata('message', '<div class="alert alert-success" role="alert">
         Anda berhasil logout</div>');
