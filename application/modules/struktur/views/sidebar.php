@@ -93,22 +93,22 @@
                             <i class="right fas fa-angle-left"></i>
                         </p>
                     </a>
-                    <ul class="nav">
+                    <ul class="nav nav-treeview">
                         <li class="nav-item">
                             <a href="<?= site_url('master_data/struktur_organisasi') ?>" class="nav-link">
-                                <i class="far fa-circle nav-icon"></i>
+                                <i class="fas fa-caret-right nav-icon"></i>
                                 <p>Struktur Organisasi</p>
                             </a>
                         </li>
                         <li class="nav-item">
                             <a href="<?= site_url('master_data/eselon1') ?>" class="nav-link">
-                                <i class="far fa-circle nav-icon"></i>
+                                <i class="fas fa-caret-right nav-icon"></i>
                                 <p>Eselon 1</p>
                             </a>
                         </li>
                         <li class="nav-item">
                             <a href="<?= site_url('master_data/eselon2') ?>" class="nav-link">
-                                <i class="far fa-circle nav-icon"></i>
+                                <i class="fas fa-caret-right nav-icon"></i>
                                 <p>Eselon 2</p>
                             </a>
                         </li>
