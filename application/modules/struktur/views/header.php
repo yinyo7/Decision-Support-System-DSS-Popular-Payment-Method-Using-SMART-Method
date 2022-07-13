@@ -20,6 +20,8 @@ scratch. This page gets rid of all links and provides the needed markup only.
     <!-- Theme style -->
     <link rel="stylesheet" href="<?= base_url(); ?>assets/dist/css/adminlte.min.css">
 
+    <script src="<?= base_url(); ?>assets/sweetalert2/sweetalert2.min.css"></script>
+
     <!-- REQUIRED SCRIPTS -->
 
     <!-- jQuery -->
@@ -31,6 +33,8 @@ scratch. This page gets rid of all links and provides the needed markup only.
 
     <!-- AdminLTE App -->
     <script src="<?= base_url(); ?>assets/dist/js/adminlte.min.js"></script>
+
+    <script src="<?= base_url(); ?>assets/sweetalert2/sweetalert2.all.min.js"></script>
 </head>
 
 <body class="hold-transition sidebar-mini">
