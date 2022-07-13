@@ -95,19 +95,19 @@
                     </a>
                     <ul class="nav nav-treeview">
                         <li class="nav-item">
-                            <a href="<?= site_url('master_data/struktur_organisasi') ?>" class="nav-link">
+                            <a href="<?= site_url('master_data/struktur_organisasi'); ?>" class="nav-link <?= am('struktur_organisasi'); ?>">
                                 <i class="fas fa-caret-right nav-icon"></i>
                                 <p>Struktur Organisasi</p>
                             </a>
                         </li>
                         <li class="nav-item">
-                            <a href="<?= site_url('master_data/eselon1') ?>" class="nav-link">
+                            <a href="<?= site_url('master_data/eselon1'); ?>" class="nav-link <?= am('eselon1'); ?>">
                                 <i class="fas fa-caret-right nav-icon"></i>
                                 <p>Eselon 1</p>
                             </a>
                         </li>
                         <li class="nav-item">
-                            <a href="<?= site_url('master_data/eselon2') ?>" class="nav-link">
+                            <a href="<?= site_url('master_data/eselon2'); ?>" class="nav-link <?= am('eselon2'); ?>">
                                 <i class="fas fa-caret-right nav-icon"></i>
                                 <p>Eselon 2</p>
                             </a>
