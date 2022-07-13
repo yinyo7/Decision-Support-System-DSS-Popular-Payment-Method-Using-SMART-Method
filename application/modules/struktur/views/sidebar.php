@@ -69,7 +69,7 @@
                     </a>
                     <ul class="nav">
                         <li class="nav-item">
-                            <a href="#" class="nav-link">
+                            <a href="<?= site_url('master_data/struktur_organisasi') ?>" class="nav-link">
                                 <i class="far fa-circle nav-icon"></i>
                                 <p>Struktur Organisasi</p>
                             </a>
