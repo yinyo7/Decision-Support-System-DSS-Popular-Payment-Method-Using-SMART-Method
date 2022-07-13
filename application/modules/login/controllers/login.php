@@ -38,14 +38,15 @@ class Login extends CI_Controller
         if ($user) {
             if (password_verify($password, $user['password'])) {
                 $data = [
+                    'id' => $user['id'],
                     'username' => $user['username'],
-                    'status' => $user['status']
+                    'name' => $user['name']
                 ];
                 $this->session->set_userdata($data);
                 redirect('anggota');
             } else {
                 $this->session->set_flashdata('message', '<div class="alert alert-danger" role="alert">
-                Wrong Password</div>');
+                Password yang anda masukan salah</div>');
                 redirect('login');
             }
         }
@@ -57,7 +58,7 @@ class Login extends CI_Controller
         $this->session->unset_userdata('status');
 
         $this->session->set_flashdata('message', '<div class="alert alert-success" role="alert">
-        You have been logged out</div>');
+        Anda berhasil logout</div>');
         redirect('login');
     }
 }
