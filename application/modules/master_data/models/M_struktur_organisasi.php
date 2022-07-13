@@ -1,7 +1,7 @@
 <?php
 defined('BASEPATH') or exit('No direct script access allowed');
 
-class Struktur_organisasi_model extends CI_Model
+class M_struktur_organisasi extends CI_Model
 {
     function get_data()
     { //ambil data kategori dari table kategori

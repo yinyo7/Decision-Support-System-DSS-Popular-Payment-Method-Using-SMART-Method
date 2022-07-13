@@ -11,17 +11,17 @@ class Struktur_organisasi extends CI_Controller
     {
         parent::__construct();
         $this->load->model('builder/m_global', 'mg');
-        $this->load->model('Struktur_organisasi_model');
+        $this->load->model('M_struktur_organisasi');
     }
 
     public function index()
     {
         $data['title'] = $this->title;
         $data['plugins'] = array('datatables');
-        $data['page'] = 'master_data/struktur_organisasi/v_struktur_organisasi';
+        $data['page'] = 'master_data/struktur_organisasi/list';
 
-        $this->load->model('Struktur_organisasi_model');
-        $data['list'] = $this->Struktur_organisasi_model->get_data();
+        $this->load->model('M_struktur_organisasi');
+        $data['list'] = $this->M_struktur_organisasi->get_data();
 
         $this->load->view('struktur/master_template', $data);
     }
@@ -44,13 +44,16 @@ class Struktur_organisasi extends CI_Controller
         foreach ($list as $d) {
             $no++;
             $row = array();
+
+            $btn = '
+            <button title="ubah" type="button" class="edit_record btn btn-primary btn-sm" onclick="edit_data(' . $d->id . ')"><i class="fas fa-edit"></i></button>
+            <button title="hapus" type="button" class="hapus_record btn btn-danger btn-sm" onclick="delete_data(' . $d->id . ')"><i class="fas fa-trash"></i></button>';
+
             $row[] = $no;
             $row[] = $d->code;
             $row[] = $d->status_name;
             $row[] = $d->status == 1 ? "Aktif" : "Nonaktif";
-            $row[] = '
-            <button type="button" class="edit_record btn btn-block btn-primary btn-sm" onclick="edit_data(' . $d->id . ')">Edit</button>
-            <button type="button" class="hapus_record btn btn-block btn-danger btn-sm" onclick="delete_data(' . $d->id . ')">Hapus</button>';
+            $row[] = $btn;
 
             $data[] = $row;
         }
@@ -65,7 +68,7 @@ class Struktur_organisasi extends CI_Controller
         echo json_encode($output);
     }
 
-    function simpan()
+    function save()
     { //function simpan data
         $data = array(
             'code'  => $this->input->post('code'),
@@ -93,7 +96,7 @@ class Struktur_organisasi extends CI_Controller
             'status_name' => $this->input->post('status_name'),
             'status' => $this->input->post('status')
         );
-        $this->Struktur_organisasi_model->update($data, $id);
+        $this->M_struktur_organisasi->update($data, $id);
         redirect(site_url('master_data/struktur_organisasi'));
     }
 
@@ -101,6 +104,6 @@ class Struktur_organisasi extends CI_Controller
     {
         $id = $this->input->post('id');
         $where  = ['id' => $id];
-        $cek = $this->Struktur_organisasi_model->delete('tbl_status_pegawai', $where);
+        $cek = $this->M_struktur_organisasi->delete('tbl_status_pegawai', $where);
     }
 }

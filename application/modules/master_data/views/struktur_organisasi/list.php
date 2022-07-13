@@ -62,7 +62,7 @@
 <!-- /.content-wrapper -->
 
 <!-- Modal Add Produk-->
-<form id="add-row-form" action="<?php echo site_url() . 'master_data/struktur_organisasi/simpan' ?>" method="post">
+<form id="add-row-form" action="<?php echo site_url() . 'master_data/struktur_organisasi/save' ?>" method="post">
     <div class="modal fade" id="myModalAdd" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
         <div class="modal-dialog">
             <div class="modal-content">
@@ -168,7 +168,7 @@
 
     function delete_data(id) {
         Swal.fire({
-            title: 'mau hapus nih?',
+            title: 'Hapus data ini?',
             showCancelButton: true,
             confirmButtonText: 'Save',
             denyButtonText: `Don't save`,
