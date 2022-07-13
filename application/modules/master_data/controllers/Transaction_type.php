@@ -26,6 +26,7 @@ class Transaction_type extends CI_Controller
     public function get_table()
     {
         $select = array(
+            "id",
             "code",
             "name",
             "status"
@@ -33,11 +34,19 @@ class Transaction_type extends CI_Controller
         $where = array(
             "status" => 1
         );
+        $order = array(
+            null,
+            "code",
+            "name",
+            "status"
+        );
 
         $table_config = array(
             "table" => $this->table,
             "select" => $select,
-            "where" => $where
+            "where" => $where,
+            "order" => $order
+
         );
 
         $list = $this->mg->get_all($table_config);
@@ -46,11 +55,17 @@ class Transaction_type extends CI_Controller
         foreach ($list as $d) {
             $no++;
             $row = array();
+
+            $btn = '
+                <button type="button" class="btn btn-sm btn-info" onclick="edit_data(' . $d->id . ');"><i class="fas fa-edit"></i></button>
+                <button type="button" class="btn btn-sm btn-danger" onclick="delete_data(' . $d->id . ');"><i class="fas fa-trash"></i></button>
+            ';
+
             $row[] = $no;
             $row[] = $d->code;
             $row[] = $d->name;
             $row[] = ($d->status == 1 ? "Aktif" : "Nonaktif");
-            $row[] = "action_here";
+            $row[] = $btn;
 
             $data[] = $row;
         }
