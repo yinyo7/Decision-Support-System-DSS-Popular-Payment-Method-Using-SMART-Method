@@ -113,6 +113,18 @@
                             </a>
                         </li>
                         <li class="nav-item">
+                            <a href="<?= site_url('master_data/jabatan'); ?>" class="nav-link <?= am('jabatan'); ?>">
+                                <i class="fas fa-caret-right nav-icon"></i>
+                                <p>Jabatan</p>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="<?= site_url('master_data/golongan'); ?>" class="nav-link <?= am('golongan'); ?>">
+                                <i class="fas fa-caret-right nav-icon"></i>
+                                <p>Golongan</p>
+                            </a>
+                        </li>
+                        <li class="nav-item">
                             <a href="<?= site_url('master_data/transaction_type'); ?>" class="nav-link <?= am('transaction_type'); ?>">
                                 <i class="fas fa-caret-right nav-icon"></i>
                                 <p>Jenis Transaksi</p>
