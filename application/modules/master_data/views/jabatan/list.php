@@ -34,7 +34,7 @@
                             <div>
                                 <button class="btn btn-success" data-toggle="modal" data-target="#myModalAdd">Add New</button>
                             </div>
-                            <table id="table-jabatan" class="table table-bordered table-striped">
+                            <table id="table-jabatan" class="table table-bordered table-striped" style="table-layout:fixed ;">
                                 <thead>
                                     <tr>
                                         <th>No</th>
