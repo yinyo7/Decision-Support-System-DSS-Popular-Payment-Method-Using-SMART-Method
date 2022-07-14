@@ -47,7 +47,8 @@ class Login extends CI_Controller
                     'logged_in' => true,
                     'id' => $user['id'],
                     'username' => $user['username'],
-                    'name' => $user['name']
+                    'name' => $user['name'],
+                    'img' => $user['image']
                 ];
                 $this->session->set_userdata($data);
                 redirect('dashboard');
@@ -66,5 +67,7 @@ class Login extends CI_Controller
         $this->session->set_flashdata('message', '<div class="alert alert-success" role="alert">
         Anda berhasil logout</div>');
         redirect('login');
+
+        // $this->session-session_destroy()
     }
 }
