@@ -136,4 +136,5 @@ class M_global extends CI_Model
 
         $this->db->update($param['table'], $param['data']);
     }
+    
 }

@@ -47,7 +47,8 @@ class Login extends CI_Controller
                     'logged_in' => true,
                     'id' => $user['id'],
                     'username' => $user['username'],
-                    'name' => $user['name']
+                    'name' => $user['name'],
+                    'image' => $user['image']
                 ];
                 $this->session->set_userdata($data);
                 redirect('dashboard');

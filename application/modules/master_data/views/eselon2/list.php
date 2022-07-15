@@ -32,7 +32,10 @@
 
                         <div class="card-body">
                             <div>
-                                <button class="btn btn-success" data-toggle="modal" data-target="#myModalAdd">Add New</button>
+                                <button class="btn btn-success" data-toggle="modal" data-target="#myModalAdd">
+                                <i class="fas fa-plus"></i>
+                                    Tambah
+                                </button>
                             </div>
                             <table id="table-eselon2" class="table table-bordered table-striped">
                                 <thead>
