@@ -26,7 +26,7 @@
 						Tambah
 					</button>
 				</div>
-				<table id="table-eselon1" class="table table-bordered table-striped">
+				<table id="table-anggota" class="table table-bordered table-striped">
 					<thead>
 						<tr>
 							<th>#</th>
@@ -58,3 +58,33 @@
 	<!-- /.content -->
 </div>
 <!-- /.content-wrapper -->
+<script>
+    $(function() {
+        $("#table-anggota").DataTable({
+            "processing": true,
+            "serverSide": true,
+            "order": [],
+
+            "ajax": {
+                "url": "<?= site_url('') ?>",
+                "type": "POST"
+            },
+
+            "columnDefs": [{
+                "targets": [0],
+                "orderable": false,
+            }, {
+                "targets": [3],
+                "orderable": false,
+            }, {
+                "targets": [4],
+                "orderable": false,
+            }],
+
+            "responsive": true,
+            "lengthChange": false,
+            "autoWidth": true,
+            // "buttons": ["copy", "csv", "excel", "pdf", "print", "colvis"]
+        }).buttons().container().appendTo('#table-anggota_wrapper .col-md-6:eq(0)');
+    });
+</script>

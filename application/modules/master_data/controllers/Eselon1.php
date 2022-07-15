@@ -22,6 +22,7 @@ class Eselon1 extends CI_Controller
 
         $this->load->model('M_eselon1');
         $data['list'] = $this->M_eselon1->get_data();
+        
 
         $this->load->view('struktur/master_template', $data);
     }
@@ -40,6 +41,7 @@ class Eselon1 extends CI_Controller
         );
 
         $list = $this->mg->get_all($table_config);
+        $join_data = $this->mg->get_all($table_config);
         $join_data = $this->mg->get_all($table_config);
         $data = array();
         $no = $_POST['start'];
