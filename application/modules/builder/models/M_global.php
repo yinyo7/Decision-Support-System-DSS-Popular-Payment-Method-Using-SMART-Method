@@ -96,7 +96,7 @@ class M_global extends CI_Model
         return $this->db->count_all_results();
     }
 
-    function delete($param)
+    function delete_data($param)
     {
         /* USAGE
             $param = array(
@@ -106,7 +106,7 @@ class M_global extends CI_Model
                 )
             );
 
-            $this->m_global->delete($param);
+            $this->m_global->delete_data($param);
         */
 
         foreach ($param['where'] as $field => $value) {
@@ -116,7 +116,7 @@ class M_global extends CI_Model
         $this->db->delete($param['table']);
     }
 
-    function update($param)
+    function update_data($param)
     {
         /* USAGE
             $param = array(
@@ -127,7 +127,7 @@ class M_global extends CI_Model
                 )
             );
 
-            $this->m_global->update($param);
+            $this->m_global->update_data($param);
         */
 
         foreach ($param['where'] as $field => $value) {
@@ -135,5 +135,41 @@ class M_global extends CI_Model
         }
 
         $this->db->update($param['table'], $param['data']);
+    }
+
+    function select_data($param)
+    {
+        /* USAGE
+            $param = array(
+                "select" => "id, name",
+                "table" => "table_name",
+                "data" => $data
+                "where" => array(
+                    "id" => 1
+                ),
+                "order_by" => array(
+                    "code" => "ASC"
+                )
+            );
+
+            $this->m_global->update_data($param);
+        */
+
+        $this->db->select($param['select']);
+        $this->db->from($param['table']);
+
+        if (isset($param['where'])) {
+            foreach ($param['where'] as $field => $value) {
+                $this->db->where($field, $value);
+            }
+        }
+
+        if (isset($param['order_by'])) {
+            foreach ($param['order_by'] as $field => $dir) {
+                $this->db->order_by($field, $dir);
+            }
+        }
+
+        return $this->db->get();
     }
 }
