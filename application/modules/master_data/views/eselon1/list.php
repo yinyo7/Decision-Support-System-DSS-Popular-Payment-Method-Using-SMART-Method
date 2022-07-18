@@ -32,7 +32,10 @@
 
                         <div class="card-body">
                             <div>
-                                <button class="btn btn-success" data-toggle="modal" data-target="#myModalAdd">Add New</button>
+                                <button class="btn btn-success" data-toggle="modal" data-target="#myModalAdd">
+                                <i class="fas fa-plus"></i> 
+                                Tambah
+                                </button>
                             </div>
                             <table id="table-eselon1" class="table table-bordered table-striped" style="table-layout:fixed ; overflow-x:auto;">
                                 <thead>
@@ -46,7 +49,6 @@
                                     </tr>
                                 </thead>
                                 <tbody id="show_data">
-
                                 </tbody>
                             </table>
                         </div>
@@ -68,8 +70,8 @@
         <div class="modal-dialog">
             <div class="modal-content">
                 <div class="modal-header">
+                    <h4 class="modal-title" id="myModalLabels">Tambah</h4>
                     <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
-                    <h4 class="modal-title" id="myModalLabel">Add New</h4>
                 </div>
                 <div class="modal-body">
                     <div class="form-group">

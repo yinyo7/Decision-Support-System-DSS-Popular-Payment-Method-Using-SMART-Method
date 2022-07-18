@@ -21,4 +21,5 @@ class M_eselon1 extends CI_Model
         $this->db->where($where);
         $this->db->delete($table);
     }
+
 }
