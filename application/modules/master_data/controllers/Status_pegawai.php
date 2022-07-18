@@ -1,27 +1,27 @@
 <?php
 defined('BASEPATH') or exit('No direct script access allowed');
 
-class Struktur_organisasi extends CI_Controller
+class Status_pegawai extends CI_Controller
 {
 
-    public $title = "Struktur Organisasi";
+    public $title = "Status Pegawai";
     public $table = "tbl_status_pegawai";
 
     public function __construct()
     {
         parent::__construct();
         $this->load->model('builder/m_global', 'mg');
-        $this->load->model('M_struktur_organisasi');
+        $this->load->model('M_status_pegawai');
     }
 
     public function index()
     {
         $data['title'] = $this->title;
         $data['plugins'] = array('datatables');
-        $data['page'] = 'master_data/struktur_organisasi/list';
+        $data['page'] = 'master_data/status_pegawai/list';
 
-        $this->load->model('M_struktur_organisasi');
-        $data['list'] = $this->M_struktur_organisasi->get_data();
+        $this->load->model('M_status_pegawai');
+        $data['list'] = $this->M_status_pegawai->get_data();
 
         $this->load->view('struktur/master_template', $data);
     }
@@ -76,7 +76,7 @@ class Struktur_organisasi extends CI_Controller
             'status'    => $this->input->post('status')
         );
         $this->db->insert('tbl_status_pegawai', $data);
-        redirect(site_url('master_data/struktur_organisasi'));
+        redirect(site_url('master_data/status_pegawai'));
     }
 
     function edit()
@@ -96,14 +96,14 @@ class Struktur_organisasi extends CI_Controller
             'status_name' => $this->input->post('status_name'),
             'status' => $this->input->post('status')
         );
-        $this->M_struktur_organisasi->update($data, $id);
-        redirect(site_url('master_data/struktur_organisasi'));
+        $this->M_status_pegawai->update($data, $id);
+        redirect(site_url('master_data/status_pegawai'));
     }
 
     public function delete()
     {
         $id = $this->input->post('id');
         $where  = ['id' => $id];
-        $cek = $this->M_struktur_organisasi->delete('tbl_status_pegawai', $where);
+        $cek = $this->M_status_pegawai->delete('tbl_status_pegawai', $where);
     }
 }

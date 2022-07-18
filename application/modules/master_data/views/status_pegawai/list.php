@@ -32,9 +32,9 @@
 
                         <div class="card-body">
                             <div>
-                                <button class="btn btn-success" data-toggle="modal" data-target="#myModalAdd"><i class="fas fa-plus"> Tambah struktur</i></button>
+                                <button class="btn btn-success" data-toggle="modal" data-target="#myModalAdd"><i class="fas fa-plus">Tambah</i></button>
                             </div>
-                            <table id="table-struktur-organisasi" class="table table-bordered table-striped" style="table-layout:fixed ;">
+                            <table id="table-status-pegawai" class="table table-bordered table-striped" style="table-layout:fixed ;">
                                 <thead>
                                     <tr>
                                         <th>No</th>
@@ -62,12 +62,12 @@
 <!-- /.content-wrapper -->
 
 <!-- Modal Add Produk-->
-<form id="add-row-form" action="<?php echo site_url() . 'master_data/struktur_organisasi/save' ?>" method="post">
+<form id="add-row-form" action="<?php echo site_url() . 'master_data/status_pegawai/save' ?>" method="post">
     <div class="modal fade" id="myModalAdd" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
         <div class="modal-dialog">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h4 class="modal-title" id="myModalLabel">Tambah struktur organisasi</h5>
+                    <h4 class="modal-title" id="myModalLabel">Tambah</h4>
                     <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
                 </div>
                 <div class="modal-body">
@@ -95,13 +95,13 @@
 </form>
 
 <!-- Modal Update Produk-->
-<form id="Modal_Edit" action="<?php echo site_url() . 'master_data/struktur_organisasi/update' ?>" method="post">
+<form id="Modal_Edit" action="<?php echo site_url() . 'master_data/status_pegawai/update' ?>" method="post">
     <div class="modal fade" id="ModalUpdate" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
         <div class="modal-dialog">
             <div class="modal-content">
                 <div class="modal-header">
+                    <h4 class="modal-title" id="myModalLabel">Ubah Data</h4>
                     <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
-                    <h4 class="modal-title" id="myModalLabel">Update Data</h4>
                 </div>
                 <div class="modal-body">
                     <div class="form-group">
@@ -120,7 +120,7 @@
                 </div>
                 <div class="modal-footer">
                     <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
-                    <button type="submit" id="edit_record" class="btn btn-success">Update</button>
+                    <button type="submit" id="edit_record" class="btn btn-success">Ubah</button>
                 </div>
             </div>
         </div>
@@ -128,7 +128,7 @@
 </form>
 
 <script>
-    $('#table-struktur-organisasi').on('click', '.edit_record', function() {
+    $('#table-status-pegawai').on('click', '.edit_record', function() {
         var code = $(this).data('code');
         var status_name = $(this).data('status_name');
         var status = $(this).data('status');
@@ -140,15 +140,15 @@
 </script>
 
 <script>
-    function get_table_struktur_organisasi() {
-        $("#table-struktur-organisasi").DataTable().destroy();
-        $("#table-struktur-organisasi").DataTable({
+    function get_table_status_pegawai() {
+        $("#table-status-pegawai").DataTable().destroy();
+        $("#table-status-pegawai").DataTable({
             "processing": true,
             "serverSide": true,
             "order": [],
 
             "ajax": {
-                "url": "<?= site_url('master_data/struktur_organisasi/get_table') ?>",
+                "url": "<?= site_url('master_data/status_pegawai/get_table') ?>",
                 "type": "POST"
             },
 
@@ -161,10 +161,10 @@
             "lengthChange": false,
             "autoWidth": true,
             // "buttons": ["copy", "csv", "excel", "pdf", "print", "colvis"]
-        }).buttons().container().appendTo('#table-struktur-organisasi_wrapper .col-md-6:eq(0)');
+        }).buttons().container().appendTo('#table-status-pegawai_wrapper .col-md-6:eq(0)');
     }
 
-    get_table_struktur_organisasi();
+    get_table_status_pegawai();
 
     function delete_data(id) {
         Swal.fire({
@@ -176,13 +176,13 @@
             /* Read more about isConfirmed, isDenied below */
             if (result.isConfirmed) {
                 $.ajax({
-                    url: '<?php echo site_url('master_data/struktur_organisasi/delete'); ?>',
+                    url: '<?php echo site_url('master_data/status_pegawai/delete'); ?>',
                     method: 'post',
                     data: {
                         id: id
                     },
                     success: function(data) {
-                        get_table_struktur_organisasi();
+                        get_table_status_pegawai();
                     }
                 });
                 Swal.fire('Saved!', '', 'success')
@@ -194,7 +194,7 @@
 
     function edit_data(id) {
         $.ajax({
-            url: "<?php echo site_url('master_data/struktur_organisasi/edit'); ?>",
+            url: "<?php echo site_url('master_data/status_pegawai/edit'); ?>",
             type: "POST",
             data: {
                 id: id
