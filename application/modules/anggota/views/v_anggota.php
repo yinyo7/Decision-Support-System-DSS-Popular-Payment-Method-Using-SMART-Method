@@ -5,76 +5,53 @@
 		<div class="container-fluid">
 			<div class="row mb-2">
 				<div class="col-sm-6">
-					<h1 class="m-0">Starter Page</h1>
+					<h1 class="m-0">Blank</h1>
 				</div><!-- /.col -->
 				<div class="col-sm-6">
-					<ol class="breadcrumb float-sm-right">
-						<li class="breadcrumb-item"><a href="#">Home</a></li>
-						<li class="breadcrumb-item active">Starter Page</li>
-					</ol>
 				</div><!-- /.col -->
 			</div><!-- /.row -->
 		</div><!-- /.container-fluid -->
 	</div>
 	<!-- /.content-header -->
-
 	<!-- Main content -->
 	<div class="content">
+		<h2>Daftar Anggota</h2>
+		<div class="card">
+			<!-- <div class="card-header">
+                            <h3 class="card-title">DataTable with default features</h3>
+                        </div> -->
+			<!-- /.card-header -->
+
+			<div class="card-body">
+				<div>
+					<button class="btn btn-success" data-toggle="modal" data-target="#myModalAdd">
+						<i class="fas fa-plus"></i>
+						Tambah
+					</button>
+				</div>
+				<table id="table-anggota" class="table table-bordered table-striped">
+					<thead>
+						<tr>
+							<th>#</th>
+							<th>#</th>
+							<th>#</th>
+							<th>#</th>
+							<th>#</th>
+							<th>#<th>
+						</tr>
+					</thead>
+					<tbody id="show_data">
+					</tbody>
+				</table>
+			</div>
+			<!-- /.card-body -->
+		</div>
 		<div class="container-fluid">
 			<div class="row">
 				<div class="col-lg-6">
-					<div class="card">
-						<div class="card-body">
-							<h5 class="card-title">Card title</h5>
-
-							<p class="card-text">
-								Some quick example text to build on the card title and make up the bulk of the card's
-								content.
-							</p>
-
-							<a href="#" class="card-link">Card link</a>
-							<a href="#" class="card-link">Another link</a>
-						</div>
-					</div>
-
-					<div class="card card-primary card-outline">
-						<div class="card-body">
-							<h5 class="card-title">Card title</h5>
-
-							<p class="card-text">
-								Some quick example text to build on the card title and make up the bulk of the card's
-								content.
-							</p>
-							<a href="#" class="card-link">Card link</a>
-							<a href="#" class="card-link">Another link</a>
-						</div>
-					</div><!-- /.card -->
 				</div>
 				<!-- /.col-md-6 -->
 				<div class="col-lg-6">
-					<div class="card">
-						<div class="card-header">
-							<h5 class="m-0">Featured</h5>
-						</div>
-						<div class="card-body">
-							<h6 class="card-title">Special title treatment</h6>
-
-							<p class="card-text">With supporting text below as a natural lead-in to additional content.</p>
-							<a href="#" class="btn btn-primary">Go somewhere</a>
-						</div>
-					</div>
-
-					<div class="card card-primary card-outline">
-						<div class="card-header">
-							<h5 class="m-0">Featured</h5>
-						</div>
-						<div class="card-body">
-							<h6 class="card-title">Special title treatment</h6>
-
-							<p class="card-text">With supporting text below as a natural lead-in to additional content.</p>
-							<a href="#" class="btn btn-primary">Go somewhere</a>
-						</div>
-					</div>
 				</div>
 				<!-- /.col-md-6 -->
 			</div>
@@ -84,3 +61,33 @@
 	<!-- /.content -->
 </div>
 <!-- /.content-wrapper -->
+<script>
+    $(function() {
+        $("#table-anggota").DataTable({
+            "processing": true,
+            "serverSide": true,
+            "order": [],
+
+            "ajax": {
+                "url": "<?= site_url('') ?>",
+                "type": "POST"
+            },
+
+            "columnDefs": [{
+                "targets": [0],
+                "orderable": false,
+            }, {
+                "targets": [3],
+                "orderable": false,
+            }, {
+                "targets": [4],
+                "orderable": false,
+            }],
+
+            "responsive": true,
+            "lengthChange": false,
+            "autoWidth": true,
+            // "buttons": ["copy", "csv", "excel", "pdf", "print", "colvis"]
+        }).buttons().container().appendTo('#table-anggota_wrapper .col-md-6:eq(0)');
+    });
+</script>
