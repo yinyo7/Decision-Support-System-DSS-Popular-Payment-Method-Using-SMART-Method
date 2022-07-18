@@ -1,5 +1,5 @@
 <!-- Main Sidebar Container -->
-<aside class="main-sidebar bg-success sidebar-dark-info elevation-4">
+<aside class="main-sidebar sidebar-dark-success elevation-4">
     <!-- Brand Logo -->
     <a href="#" class="brand-link">
         <img src="<?= base_url(); ?>assets/dist/img/koperasi_logo.png" alt="Kopkarhutan Logo" class="brand-image img-circle elevation-3" style="opacity: .8">
@@ -19,7 +19,7 @@
         </div>
 
         <!-- SidebarSearch Form -->
-        <div class="form-inline">
+        <!-- <div class="form-inline">
             <div class="input-group" data-widget="sidebar-search">
                 <input class="form-control form-control-sidebar bg-white" type="search" placeholder="Search" aria-label="Search">
                 <div class="input-group-append">
@@ -28,7 +28,7 @@
                     </button>
                 </div>
             </div>
-        </div>
+        </div> -->
 
         <!-- Sidebar Menu -->
         <nav class="mt-2">
@@ -36,7 +36,7 @@
                 <!-- Add icons to the links using the .nav-icon class
                with font-awesome or any other icon font library -->
                 <li class="nav-item">
-                    <a href="<?= base_url('dashboard'); ?>" class="nav-link">
+                    <a href="<?= base_url('dashboard'); ?>" class="nav-link" <?= am('anggota') ?>>
                         <i class="nav-icon fas fa-tachometer-alt"></i>
                         <p>
                             Dashboard

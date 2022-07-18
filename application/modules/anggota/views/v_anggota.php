@@ -5,7 +5,6 @@
 		<div class="container-fluid">
 			<div class="row mb-2">
 				<div class="col-sm-6">
-					<h1 class="m-0">Blank</h1>
 				</div><!-- /.col -->
 				<div class="col-sm-6">
 				</div><!-- /.col -->
@@ -37,7 +36,8 @@
 							<th>#</th>
 							<th>#</th>
 							<th>#</th>
-							<th>#<th>
+							<th>#
+							<th>
 						</tr>
 					</thead>
 					<tbody id="show_data">
@@ -62,32 +62,32 @@
 </div>
 <!-- /.content-wrapper -->
 <script>
-    $(function() {
-        $("#table-anggota").DataTable({
-            "processing": true,
-            "serverSide": true,
-            "order": [],
+	$(function() {
+		$("#table-anggota").DataTable({
+			"processing": true,
+			"serverSide": true,
+			"order": [],
 
-            "ajax": {
-                "url": "<?= site_url('') ?>",
-                "type": "POST"
-            },
+			"ajax": {
+				"url": "<?= site_url('') ?>",
+				"type": "POST"
+			},
 
-            "columnDefs": [{
-                "targets": [0],
-                "orderable": false,
-            }, {
-                "targets": [3],
-                "orderable": false,
-            }, {
-                "targets": [4],
-                "orderable": false,
-            }],
+			"columnDefs": [{
+				"targets": [0],
+				"orderable": false,
+			}, {
+				"targets": [3],
+				"orderable": false,
+			}, {
+				"targets": [4],
+				"orderable": false,
+			}],
 
-            "responsive": true,
-            "lengthChange": false,
-            "autoWidth": true,
-            // "buttons": ["copy", "csv", "excel", "pdf", "print", "colvis"]
-        }).buttons().container().appendTo('#table-anggota_wrapper .col-md-6:eq(0)');
-    });
+			"responsive": true,
+			"lengthChange": false,
+			"autoWidth": true,
+			// "buttons": ["copy", "csv", "excel", "pdf", "print", "colvis"]
+		}).buttons().container().appendTo('#table-anggota_wrapper .col-md-6:eq(0)');
+	});
 </script>

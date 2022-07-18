@@ -10,7 +10,7 @@
                 <div class="col-sm-6">
                     <ol class="breadcrumb float-sm-right">
                         <li class="breadcrumb-item"><a href="#">Home</a></li>
-                        <li class="breadcrumb-item"><a href="#">Master Data</a></li>
+                        <li class="breadcrumb-item"><a href="#">pengguna</a></li>
                         <li class="breadcrumb-item active"><?= $title; ?></li>
                     </ol>
                 </div><!-- /.col -->
@@ -37,7 +37,7 @@
                                     Tambah
                                 </button>
                             </div>
-                            <table id="table-user" class="table table-lg table-bordered table-striped" style="table-layout:fixed ; overflow-x:auto;">
+                            <table id="table-user" class="table table-bordered table-striped" style="table-layout:fixed ; overflow-x:auto;">
                                 <thead>
                                     <tr>
                                         <th>No</th>
@@ -70,7 +70,7 @@
         <div class="modal-dialog">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h4 class="modal-title" id="myModalLabels">Tambah</h4>
+                    <h4 class="modal-title" id="myModalLabels">Tambah Pengguna</h4>
                     <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
                 </div>
                 <div class="modal-body">
@@ -114,13 +114,13 @@
                 </div>
                 <div class="modal-body">
                     <div class="form-group">
-                        <input type="text" name="username" id="username" class="form-control" placeholder="username" required>
+                        <input type="text" name="username" id="username_edit" class="form-control" placeholder="username" required>
                     </div>
                     <div class="form-group">
-                        <input type="text" name="name" id="name" class="form-control" placeholder="Nama" required>
+                        <input type="text" name="name" id="name_edit" class="form-control" placeholder="Nama" required>
                     </div>
                     <div class="form-group">
-                        <input type="text" name="user_type" id="user_type" class="form-control" placeholder="user type">
+                        <input type="text" name="user_type" id="user_type_edit" class="form-control" placeholder="user type">
                     </div>
                     <div class="form-group">
                         <select name="status" id="status_edit" class="form-control" placeholder="list" required>
