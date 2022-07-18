@@ -33,11 +33,11 @@
                         <div class="card-body">
                             <div>
                                 <button class="btn btn-success" data-toggle="modal" data-target="#myModalAdd">
-                                <i class="fas fa-plus"></i>
+                                    <i class="fas fa-plus"></i>
                                     Tambah
                                 </button>
                             </div>
-                            <table id="table-eselon2" class="table table-bordered table-striped" style="table-layout:fixed ;">
+                            <table id="table-eselon2" class="table table-bordered table-striped" style="table-layout:fixed;">
                                 <thead>
                                     <tr>
                                         <th>No</th>
@@ -48,7 +48,7 @@
                                         <th>#</th>
                                     </tr>
                                 </thead>
-                                <tbody id=" show_data">
+                                <tbody id="show_data">
 
                                 </tbody>
                             </table>
@@ -71,8 +71,8 @@
         <div class="modal-dialog">
             <div class="modal-content">
                 <div class="modal-header">
+                    <h4 class="modal-title" id="myModalLabel">Tambah</h4>
                     <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
-                    <h4 class="modal-title" id="myModalLabel">Add New</h4>
                 </div>
                 <div class="modal-body">
                     <div class="form-group">
@@ -107,8 +107,8 @@
         <div class="modal-dialog">
             <div class="modal-content">
                 <div class="modal-header">
+                    <h4 class="modal-title" id="myModalLabel">Ubah Data</h4>
                     <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
-                    <h4 class="modal-title" id="myModalLabel">Update Data</h4>
                 </div>
                 <div class="modal-body">
                     <div class="form-group">
@@ -130,7 +130,7 @@
                 </div>
                 <div class="modal-footer">
                     <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
-                    <button type="submit" id="edit_record" class="btn btn-success">Update</button>
+                    <button type="submit" id="edit_record" class="btn btn-success">Ubah</button>
                 </div>
             </div>
         </div>
