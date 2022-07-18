@@ -9,6 +9,8 @@ function load_css($plugins = array())
             $css .= '<link rel="stylesheet" href="' . base_url() . 'assets/plugins/datatables-bs4/css/dataTables.bootstrap4.min.css">';
             $css .= '<link rel="stylesheet" href="' . base_url() . 'assets/plugins/datatables-responsive/css/responsive.bootstrap4.min.css">';
             $css .= '<link rel="stylesheet" href="' . base_url() . 'assets/plugins/datatables-buttons/css/buttons.bootstrap4.min.css">';
+        } else if ($val == "select2") {
+            $css .= '<link rel="stylesheet" href="' . base_url() . 'assets/plugins/select2/css/select2.min.css">';
         }
     }
 
@@ -33,6 +35,8 @@ function load_js($plugins = array())
             $js .= '<script src="' . base_url() . 'assets/plugins/datatables-buttons/js/buttons.html5.min.js"></script>';
             $js .= '<script src="' . base_url() . 'assets/plugins/datatables-buttons/js/buttons.print.min.js"></script>';
             $js .= '<script src="' . base_url() . 'assets/plugins/datatables-buttons/js/buttons.colVis.min.js"></script>';
+        } else if ($val == "select2") {
+            $js .= '<script src="' . base_url() . 'assets/plugins/select2/js/select2.full.min.js"></script>';
         }
     }
 

@@ -54,7 +54,7 @@
                     </a>
                     <ul class="nav nav-treeview">
                         <li class="nav-item">
-                            <a href="#" class="nav-link">
+                            <a href="<?= site_url('transaksi/simpanan'); ?>" class="nav-link <?= am('simpanan'); ?>">
                                 <i class="fas fa-briefcase nav-icon"></i>
                                 <p>Simpanan</p>
                             </a>
