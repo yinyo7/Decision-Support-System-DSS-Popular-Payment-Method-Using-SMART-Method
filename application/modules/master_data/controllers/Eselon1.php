@@ -43,7 +43,7 @@ class Eselon1 extends CI_Controller
         $join_data = $this->mg->get_all($table_config);
         $data = array();
         $no = $_POST['start'];
-        foreach ($join_data as $d) {
+        foreach ($list as $d) {
             $no++;
             $row = array();
 
