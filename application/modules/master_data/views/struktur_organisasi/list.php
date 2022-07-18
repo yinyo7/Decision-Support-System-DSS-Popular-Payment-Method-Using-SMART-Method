@@ -32,12 +32,9 @@
 
                         <div class="card-body">
                             <div>
-                                <button class="btn btn-success" data-toggle="modal" data-target="#myModalAdd">
-                                    <i class="fas fa-plus"></i>
-                                        Tambah Baru     
-                                </button>
+                                <button class="btn btn-success" data-toggle="modal" data-target="#myModalAdd"><i class="fas fa-plus"> Tambah struktur</i></button>
                             </div>
-                            <table id="table-struktur-organisasi" class="table table-bordered table-striped">
+                            <table id="table-struktur-organisasi" class="table table-bordered table-striped" style="table-layout:fixed ;">
                                 <thead>
                                     <tr>
                                         <th>No</th>

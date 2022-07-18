@@ -37,8 +37,7 @@
                                 Tambah
                                 </button>
                             </div>
-                            <!-- <input type="text"> -->
-                            <table id="table-eselon1" class="table table-bordered table-striped">
+                            <table id="table-eselon1" class="table table-bordered table-striped" style="table-layout:fixed ; overflow-x:auto;">
                                 <thead>
                                     <tr>
                                         <th>No</th>
@@ -156,6 +155,7 @@
         $("#table-eselon1").DataTable().destroy();
         $("#table-eselon1").DataTable({
             "processing": true,
+            responsive: true,
             "serverSide": true,
             "order": [],
 

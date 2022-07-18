@@ -2,7 +2,7 @@
 <aside class="main-sidebar bg-success sidebar-dark-info elevation-4">
     <!-- Brand Logo -->
     <a href="index3.html" class="brand-link">
-        <img src="<?= base_url(); ?>assets/dist/img/koperasi_logo.png" alt="Kopkarhutan Logo" class="brand-image img-circle elevation-3" style="opacity: .8">
+        <img src="<?= base_url(); ?>assets/img/koperasi_logo.png" alt="AdminLTE Logo" class="brand-image img-circle elevation-3" style="opacity: .8">
         <span class="brand-text font-weight-light">KOPKARHUTAN</span>
     </a>
 
@@ -98,6 +98,18 @@
                             </a>
                         </li>
                         <li class="nav-item">
+                            <a href="<?= site_url('master_data/jabatan'); ?>" class="nav-link <?= am('jabatan'); ?>">
+                                <i class="fas fa-caret-right nav-icon"></i>
+                                <p>Jabatan</p>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="<?= site_url('master_data/golongan'); ?>" class="nav-link <?= am('golongan'); ?>">
+                                <i class="fas fa-caret-right nav-icon"></i>
+                                <p>Golongan</p>
+                            </a>
+                        </li>
+                        <li class="nav-item">
                             <a href="<?= site_url('master_data/transaction_type'); ?>" class="nav-link <?= am('transaction_type'); ?>">
                                 <i class="fas fa-caret-right nav-icon"></i>
                                 <p>Jenis Transaksi</p>
@@ -106,12 +118,12 @@
                     </ul>
                 </li>
                 <li class="nav-item">
-                    <a href="<?= base_url('login/logout'); ?>" class="nav-link">
-                        <i class="nav-icon fas fa-sign-out-alt"></i>
-                        <p>
-                            sign-out
-                        </p>
-                    </a>
+                    <p>
+                        <button type="button" onclick="logout();" style="background-color:transparent; outline:none; border:none; color: #A9A9A9; padding-left:17px;">
+                            <i class="nav-icon fas fa-sign-out-alt"></i>
+                            Sign-out
+                        </button>
+                    </p>
                 </li>
                 <!-- Master Data -->
             </ul>
@@ -120,3 +132,34 @@
     </div>
     <!-- /.sidebar -->
 </aside>
+
+<script>
+    // function logout() {
+    //     confirm("Anda yakin mau keluar?");
+    // }
+
+    function login() {}
+
+    function logout() {
+        Swal.fire({
+            title: 'Anda yakin mau keluar?',
+            showCancelButton: true,
+            confirmButtonText: 'Keluar',
+            denyButtonText: `Cancel`,
+        }).then((result) => {
+            /* Read more about isConfirmed, isDenied below */
+            if (result.isConfirmed) {
+                $.ajax({
+                    url: '<?php echo site_url('login/logout'); ?>',
+                    method: 'post',
+                    success: function(data) {
+                        location.reload();
+                    }
+                });
+                Swal.fire('Berhasil keluar', '', 'success')
+            } else if (result.isDenied) {
+                Swal.fire('Changes are not saved', '', 'info')
+            }
+        })
+    }
+</script>

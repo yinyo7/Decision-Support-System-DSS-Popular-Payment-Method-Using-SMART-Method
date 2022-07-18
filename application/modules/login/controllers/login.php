@@ -67,5 +67,7 @@ class Login extends CI_Controller
         $this->session->set_flashdata('message', '<div class="alert alert-success" role="alert">
         Anda berhasil logout</div>');
         redirect('login');
+
+        // $this->session-session_destroy()
     }
 }

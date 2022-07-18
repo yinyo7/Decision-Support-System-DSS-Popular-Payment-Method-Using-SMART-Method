@@ -37,7 +37,7 @@
                                     Tambah
                                 </button>
                             </div>
-                            <table id="table-eselon2" class="table table-bordered table-striped">
+                            <table id="table-eselon2" class="table table-bordered table-striped" style="table-layout:fixed ;">
                                 <thead>
                                     <tr>
                                         <th>No</th>
@@ -48,7 +48,7 @@
                                         <th>#</th>
                                     </tr>
                                 </thead>
-                                <tbody id="show_data">
+                                <tbody id=" show_data">
 
                                 </tbody>
                             </table>
