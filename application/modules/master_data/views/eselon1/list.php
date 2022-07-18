@@ -182,7 +182,8 @@
         Swal.fire({
             title: 'Hapus data ini?',
             showCancelButton: true,
-            confirmButtonText: 'Save',
+            confirmButtonText: 'Hapus',
+            confirmButtonColor: '#cc2f2f',
             denyButtonText: `Don't save`,
         }).then((result) => {
             /* Read more about isConfirmed, isDenied below */
