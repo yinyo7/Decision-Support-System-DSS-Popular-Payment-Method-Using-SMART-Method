@@ -11,7 +11,7 @@
         <!-- Sidebar user panel (optional) -->
         <div class="user-panel mt-3 pb-3 mb-3 d-flex">
             <div class="image">
-                <img src="<?= base_url('assets/dist/img/') . $this->session->userdata('image'); ?>" class="img-circle elevation-2" alt="User Image">
+                <img src="<?= base_url('assets/img/') . $this->session->userdata('image'); ?>" class="img-circle elevation-2" alt="User Image">
             </div>
             <div class="info">
                 <a href="#" class="d-block"><?= $this->session->userdata('name'); ?></a>
@@ -118,6 +118,12 @@
                     </ul>
                 </li>
                 <li class="nav-item">
+                    <a href="<?= site_url('pengguna/pengguna'); ?>" class="nav-link <?= am('pengguna'); ?>">
+                        <i class="nav-icon fas fa-users"></i>
+                        <p>Pengguna</p>
+                    </a>
+                </li>
+                <li class="nav-item">
                     <p>
                         <button type="button" onclick="logout();" style="background-color:transparent; outline:none; border:none; color: #A9A9A9; padding-left:17px;">
                             <i class="nav-icon fas fa-sign-out-alt"></i>
@@ -125,7 +131,9 @@
                         </button>
                     </p>
                 </li>
-                <!-- Master Data -->
+            </ul>
+            </li>
+            <!-- Master Data -->
             </ul>
         </nav>
         <!-- /.sidebar-menu -->
@@ -145,6 +153,7 @@
             title: 'Anda yakin mau keluar?',
             showCancelButton: true,
             confirmButtonText: 'Keluar',
+            confirmButtonColor: '#cc2f2f',
             denyButtonText: `Cancel`,
         }).then((result) => {
             /* Read more about isConfirmed, isDenied below */

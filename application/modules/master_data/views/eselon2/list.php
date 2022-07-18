@@ -33,7 +33,7 @@
                         <div class="card-body">
                             <div>
                                 <button class="btn btn-success" data-toggle="modal" data-target="#myModalAdd">
-                                <i class="fas fa-plus"></i>
+                                    <i class="fas fa-plus"></i>
                                     Tambah
                                 </button>
                             </div>
@@ -71,8 +71,8 @@
         <div class="modal-dialog">
             <div class="modal-content">
                 <div class="modal-header">
+                    <h4 class="modal-title" id="myModalLabel">Tambah eselon 2</h4>
                     <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
-                    <h4 class="modal-title" id="myModalLabel">Add New</h4>
                 </div>
                 <div class="modal-body">
                     <div class="form-group">
@@ -182,7 +182,8 @@
         Swal.fire({
             title: 'Hapus data ini?',
             showCancelButton: true,
-            confirmButtonText: 'Save',
+            confirmButtonText: 'Hapus',
+            confirmButtonColor: '#cc2f2f',
             denyButtonText: `Don't save`,
         }).then((result) => {
             /* Read more about isConfirmed, isDenied below */
