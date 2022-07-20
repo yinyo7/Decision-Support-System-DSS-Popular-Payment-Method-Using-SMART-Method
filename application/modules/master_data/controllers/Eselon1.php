@@ -20,7 +20,6 @@ class Eselon1 extends CI_Controller
         $data['plugins'] = array('datatables');
         $data['page'] = 'master_data/eselon1/list';
 
-        $this->load->model('M_eselon1');
         $data['list'] = $this->M_eselon1->get_data();
 
 
@@ -77,7 +76,8 @@ class Eselon1 extends CI_Controller
             'code'         => $this->input->post('code'),
             'eselon1_name' => $this->input->post('eselon1_name'),
             'status_code'  => $this->input->post('status_code'),
-            'status'       => $this->input->post('status')
+            'status'       => $this->input->post('status'),
+            'created_at'   => time()
         );
         $this->db->insert('tbl_eselon1', $data);
         redirect(site_url('master_data/eselon1'));
@@ -99,7 +99,8 @@ class Eselon1 extends CI_Controller
             'code'         => $this->input->post('code'),
             'eselon1_name' => $this->input->post('eselon1_name'),
             'status_code'  => $this->input->post('status_code'),
-            'status'       => $this->input->post('status')
+            'status'       => $this->input->post('status'),
+            'updated_at'   => time()
         );
         $this->M_eselon1->update($data, $id);
         redirect(site_url('master_data/eselon1'));

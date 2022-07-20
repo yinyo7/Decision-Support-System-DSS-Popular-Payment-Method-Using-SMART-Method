@@ -32,9 +32,12 @@
 
                         <div class="card-body">
                             <div>
-                                <button class="btn btn-success" data-toggle="modal" data-target="#myModalAdd">Tambah</button>
+                                <button class="btn btn-sm btn-success" data-toggle="modal" data-target="#myModalAdd">
+                                    <i class="fas fa-plus"></i>
+                                    Tambah jabatan
+                                </button>
                             </div>
-                            <table id="table-jabatan" class="table table-bordered table-striped" style="table-layout:fixed ;">
+                            <table id="table-jabatan" class="table table-sm table-bordered table-striped" style="table-layout:fixed ;">
                                 <thead>
                                     <tr>
                                         <th>No</th>
@@ -159,7 +162,7 @@
 
             "responsive": true,
             "lengthChange": false,
-            "autoWidth": true,
+            "autoWidth": false,
             // "buttons": ["copy", "csv", "excel", "pdf", "print", "colvis"]
         }).buttons().container().appendTo('#table-jabatan_wrapper .col-md-6:eq(0)');
     }

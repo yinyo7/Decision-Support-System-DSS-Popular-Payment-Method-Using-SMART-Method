@@ -20,7 +20,6 @@ class Status_pegawai extends CI_Controller
         $data['plugins'] = array('datatables');
         $data['page'] = 'master_data/status_pegawai/list';
 
-        $this->load->model('M_status_pegawai');
         $data['list'] = $this->M_status_pegawai->get_data();
 
         $this->load->view('struktur/master_template', $data);
@@ -73,7 +72,8 @@ class Status_pegawai extends CI_Controller
         $data = array(
             'code'  => $this->input->post('code'),
             'status_name'     => $this->input->post('status_name'),
-            'status'    => $this->input->post('status')
+            'status'    => $this->input->post('status'),
+            'created_at' => time()
         );
         $this->db->insert('tbl_status_pegawai', $data);
         redirect(site_url('master_data/status_pegawai'));
@@ -94,7 +94,8 @@ class Status_pegawai extends CI_Controller
         $data = array(
             'code'  => $this->input->post('code'),
             'status_name' => $this->input->post('status_name'),
-            'status' => $this->input->post('status')
+            'status' => $this->input->post('status'),
+            'updated_at' => time()
         );
         $this->M_status_pegawai->update($data, $id);
         redirect(site_url('master_data/status_pegawai'));

@@ -23,12 +23,12 @@
 
 			<div class="card-body">
 				<div>
-					<button class="btn btn-success" data-toggle="modal" data-target="#myModalAdd">
+					<button class="btn btn-sm btn-success" data-toggle="modal" data-target="#myModalAdd">
 						<i class="fas fa-plus"></i>
-						Tambah
+						Tambah Anggota
 					</button>
 				</div>
-				<table id="table-anggota" class="table table-bordered table-striped">
+				<table id="table-anggota" class="table table-sm table-bordered table-striped">
 					<thead>
 						<tr>
 							<th>#</th>

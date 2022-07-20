@@ -32,12 +32,12 @@
 
                         <div class="card-body">
                             <div>
-                                <button class="btn btn-success" data-toggle="modal" data-target="#myModalAdd">
+                                <button class="btn btn-sm btn-success" data-toggle="modal" data-target="#myModalAdd">
                                     <i class="fas fa-plus"></i>
-                                    Tambah
+                                    Tambah Pengguna
                                 </button>
                             </div>
-                            <table id="table-user" class="table table-bordered table-striped" style="table-layout:fixed ; overflow-x:auto;">
+                            <table id="table-user" class="table table-sm table-bordered table-striped" style="table-layout:fixed ; overflow-x:auto;">
                                 <thead>
                                     <tr>
                                         <th>No</th>
@@ -174,7 +174,7 @@
 
             "responsive": true,
             "lengthChange": false,
-            "autoWidth": true,
+            "autoWidth": false,
             // "buttons": ["copy", "csv", "excel", "pdf", "print", "colvis"]
         }).buttons().container().appendTo('#table-user_wrapper .col-md-6:eq(0)');
     }
