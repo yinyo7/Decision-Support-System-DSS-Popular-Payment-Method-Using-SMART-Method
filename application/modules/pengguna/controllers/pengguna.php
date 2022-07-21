@@ -28,7 +28,7 @@ class Pengguna extends CI_Controller
     {
         $select =  array(
             "username",
-            "nama",
+            "name",
             "status",
             "user_type"
         );
