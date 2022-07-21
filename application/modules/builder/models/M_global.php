@@ -3,12 +3,6 @@ defined('BASEPATH') or exit('No direct script access allowed');
 
 class M_global extends CI_Model
 {
-
-    var $table = 'customers';
-    var $column_order = array(null, 'FirstName', 'LastName', 'phone', 'address', 'city', 'country'); //set column field database for datatable orderable
-    var $column_search = array('FirstName', 'LastName', 'phone', 'address', 'city', 'country'); //set column field database for datatable searchable 
-    var $order = array('id' => 'asc'); // default order 
-
     public function __construct()
     {
         parent::__construct();
@@ -16,6 +10,8 @@ class M_global extends CI_Model
 
     function get_all($params)
     {
+        $this->db->select(implode(", ", $params['select']));
+
         $this->db->from($params['table']);
 
         $i = 0;
@@ -37,6 +33,12 @@ class M_global extends CI_Model
                     $this->db->group_end(); //close bracket
             }
             $i++;
+        }
+
+        if (isset($params['join'])) {
+            foreach ($params['join'] as $j) {
+                $this->db->join($j['table'], $j['clause'], $j['type']);
+            }
         }
 
         if (isset($_POST['order'])) // here order processing
@@ -76,6 +78,12 @@ class M_global extends CI_Model
                     $this->db->group_end(); //close bracket
             }
             $i++;
+        }
+
+        if (isset($params['join'])) {
+            foreach ($params['join'] as $j) {
+                $this->db->join($j['table'], $j['clause'], $j['type']);
+            }
         }
 
         if (isset($_POST['order'])) // here order processing
@@ -169,6 +177,15 @@ class M_global extends CI_Model
                 $this->db->order_by($field, $dir);
             }
         }
+
+        return $this->db->get();
+    }
+
+    function simple_data($table, $field, $where)
+    {
+        $this->db->select($field);
+        $this->db->from($table);
+        ($where != "" ? $this->db->where($where, null, false) : "");
 
         return $this->db->get();
     }

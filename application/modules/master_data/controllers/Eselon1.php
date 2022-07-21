@@ -30,10 +30,7 @@ class Eselon1 extends CI_Controller
     public function get_table()
     {
         $select =  array(
-            "code",
-            "eselon1_name",
-            "status_code",
-            "status"
+            "*",
         );
         $table_config = array(
             "table" => $this->table,

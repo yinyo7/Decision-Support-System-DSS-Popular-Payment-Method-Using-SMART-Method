@@ -25,6 +25,14 @@
     var r = $("a.nav-link.active").parent().parent().parent();
     r.addClass("menu-open");
     r.children().addClass("active");
+
+    // Notification Info
+    <?php if ($this->session->flashdata('info_type')) { ?>
+        Toast.fire({
+            icon: '<?= $this->session->flashdata('info_type'); ?>',
+            title: '<?= $this->session->flashdata('info_title'); ?>',
+        })
+    <?php } ?>
 </script>
 </body>
 
