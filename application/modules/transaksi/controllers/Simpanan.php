@@ -3,15 +3,16 @@
 class Simpanan extends CI_Controller
 {
 
-    public $title = "Simpanan";
-    public $table = "transactions_saving";
-    public $module = "transaksi/simpanan/";
+    private $title = "Data Simpanan";
+    private $table = "transactions";
+    private $module = "transaksi/simpanan/";
 
     public function __construct()
     {
         parent::__construct();
 
         $this->load->model('builder/m_global', 'mg');
+        $this->load->model('m_transaksi', 'ts');
     }
 
     function index()
@@ -24,62 +25,130 @@ class Simpanan extends CI_Controller
         $this->load->view('struktur/master_template', $a);
     }
 
-    function form($type = "", $id = "")
+    function manage($id = "")
     {
-        $title_form = "";
-        if ($type == "") {
-            redirect(site_url($this->module));
-        } else {
-            if ($type == "create") {
-                $title_form = "Tambah Data";
-            } else if ($type == "edit") {
-                $title_form = "Ubah Data";
-            } else {
+        $type = "create";
+        $title_form = "Tambah";
+        if ($id != "") {
+            $type = "edit";
+            $title_form = "Ubah";
+            $row = $this->ts->getTransaction($id)->row();
+            if (empty($row)) {
                 redirect(site_url($this->module));
+            } else {
+                $a['row'] = $row;
             }
         }
 
         // Page Setting
         $a['title'] = $this->title;
         $a['module'] = $this->module;
-        $a['plugins'] = array('select2');
-
+        $a['plugins'] = array('select2', 'datepicker');
         $a['title_form'] = $title_form . ' ' . $this->title;
 
         // Form Setting
-        $transaction_code = "01";
-        $jenis_transaksi_detail = $this->gd->select_jenis_transaksi_detail($transaction_code)->result();
-
         $a['type'] = $type;
-        $a['jenis_transaksi_detail'] = $jenis_transaksi_detail;
+        $a['jenis_transaksi_detail'] = $this->gd->get_jenis_transaksi_detail(01)->result();
+        $a['anggota'] = $this->gd->get_anggota()->result();
 
-        $a['page'] = $this->module . 'form';
+        // Template
+        $a['page'] = $this->module . 'manage';
         $this->load->view('struktur/master_template', $a);
+    }
+
+    function process()
+    {
+        $input = $this->input->post();
+
+        $type = $input['type'];
+        $id = $input['id'];
+        $transaction_date = $input['transaction_date'];
+        $transaction_date = strtotime($transaction_date);
+        $transaction_code_detail = $input['transaction_code_detail'];
+        $anggota_id = $input['anggota_id'];
+        $saving_amount = $input['saving_amount'];
+
+        $data['anggota_id'] = $anggota_id;
+        $data['transaction_number'] = date("YmdHIs");
+        $data['transaction_date'] = $transaction_date;
+        $data['transaction_code'] = "01";
+        $data['transaction_code_detail'] = $transaction_code_detail;
+
+        if ($type == "create") {
+            $data['created_at'] = time();
+            $this->db->insert('transactions', $data);
+            $id = $this->db->insert_id();
+
+            $detail['transaction_id'] = $id;
+            $detail['anggota_id'] = $anggota_id;
+            $detail['amount'] = $saving_amount;
+            $detail['transaction_date'] = $transaction_date;
+            $detail['created_at'] = time();
+            $this->db->insert('transactions_saving', $detail);
+
+            $this->session->set_flashdata('info_title', 'Data Simpanan <br> berhasil disimpan.');
+        } else if ($type == "edit") {
+            $data['updated_at'] = time();
+
+            $this->db->where('id', $id);
+            $this->db->update('transactions', $data);
+
+            $detail['amount'] = $saving_amount;
+            $detail['updated_at'] = time();
+            $this->db->where('transaction_id', $id);
+            $this->db->update('transactions_saving', $detail);
+
+            $this->session->set_flashdata('info_title', 'Data Simpanan <br> berhasil diupdate.');
+        }
+        $this->session->set_flashdata('info_type', 'success');
+
+        redirect(site_url($this->module . 'manage/' . $id));
     }
 
     function get_table()
     {
         $select = array(
-            "id",
-            "code",
-            "name",
-            "status"
+            "ts.id",
+            "ts.anggota_id",
+            "ts.transaction_number",
+            "ts.transaction_date",
+            "ts.transaction_code",
+            "ts.transaction_code_detail",
+            "a.nama AS nama_anggota",
+            "tss.amount",
+            "ttd.name AS jenis_simpanan",
         );
-        $where = array(
-            "status" => 1
-        );
+        $where = array();
         $order = array(
             null,
             "code",
             "name",
             "status"
         );
+        $join = array(
+            array(
+                "table" => "transactions_saving tss",
+                "clause" => "tss.transaction_id = ts.id",
+                "type" => "inner"
+            ),
+            array(
+                "table" => "anggota a",
+                "clause" => "a.id = ts.anggota_id",
+                "type" => "inner"
+            ),
+            array(
+                "table" => "transaction_type_detail ttd",
+                "clause" => "ttd.code = ts.transaction_code_detail AND ttd.transaction_code = '01'",
+                "type" => "inner"
+            )
+        );
 
         $table_config = array(
-            "table" => $this->table,
+            "table" => "$this->table ts",
             "select" => $select,
             "where" => $where,
-            "order" => $order
+            "order" => $order,
+            "join" => $join,
         );
 
         $list = $this->mg->get_all($table_config);
@@ -90,14 +159,16 @@ class Simpanan extends CI_Controller
             $row = array();
 
             $btn = '
-                <button type="button" class="btn btn-sm btn-info" onclick="edit_data(' . $d->id . ');"><i class="fas fa-edit"></i></button>
-                <button type="button" class="btn btn-sm btn-danger" onclick="delete_data(' . $d->id . ');"><i class="fas fa-trash"></i></button>
+                <a href="' . site_url($this->module . 'manage/' . $d->id) . '" class="btn btn-sm btn-info"><i class="fas fa-edit"></i></a>
+                <button type="button" class="btn btn-sm btn-danger hidden" onclick="delete_data(' . $d->id . ');"><i class="fas fa-trash"></i></button>
             ';
 
             $row[] = $no;
-            $row[] = $d->code;
-            $row[] = $d->name;
-            $row[] = ($d->status == 1 ? "Aktif" : "Nonaktif");
+            $row[] = date("d-m-Y", $d->transaction_date);
+            $row[] = $d->transaction_number;
+            $row[] = $d->jenis_simpanan;
+            $row[] = $d->nama_anggota;
+            $row[] = $d->amount;
             $row[] = $btn;
 
             $data[] = $row;

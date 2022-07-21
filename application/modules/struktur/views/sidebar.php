@@ -32,7 +32,7 @@
 
         <!-- Sidebar Menu -->
         <nav class="mt-2">
-            <ul class="nav nav-pills nav-sidebar flex-column" data-widget="treeview" role="menu" data-accordion="false">
+            <ul class="nav nav-pills nav-sidebar flex-column nav-flat nav-child-indent" data-widget="treeview" role="menu" data-accordion="false">
                 <!-- Add icons to the links using the .nav-icon class
                with font-awesome or any other icon font library -->
                 <li class="nav-item">
@@ -40,6 +40,15 @@
                         <i class="nav-icon fas fa-tachometer-alt"></i>
                         <p>
                             Dashboard
+                        </p>
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a href="<?= base_url('anggota'); ?>" class="nav-link <?= am('anggota') ?>">
+                        <i class="nav-icon fas fa-user-friends"></i>
+                        <p>
+                            Anggota
                         </p>
                     </a>
                 </li>
@@ -117,23 +126,21 @@
                         </li>
                     </ul>
                 </li>
+
                 <li class="nav-item">
                     <a href="<?= site_url('pengguna/pengguna'); ?>" class="nav-link <?= am('pengguna'); ?>">
                         <i class="nav-icon fas fa-users"></i>
                         <p>Pengguna</p>
                     </a>
                 </li>
+
                 <li class="nav-item">
-                    <p>
-                        <button type="button" onclick="logout();" style="background-color:transparent; outline:none; border:none; color: #A9A9A9; padding-left:17px;">
-                            <i class="nav-icon fas fa-sign-out-alt"></i>
-                            Sign-out
-                        </button>
-                    </p>
+                    <a href="javascript:;" class="nav-link" onclick="logout();">
+                        <i class="nav-icon fas fa-sign-out-alt"></i>
+                        <p>Sign-out</p>
+                    </a>
                 </li>
-            </ul>
-            </li>
-            <!-- Master Data -->
+                <!-- Master Data -->
             </ul>
         </nav>
         <!-- /.sidebar-menu -->

@@ -26,10 +26,7 @@ class Transaction_type extends CI_Controller
     public function get_table()
     {
         $select = array(
-            "id",
-            "code",
-            "name",
-            "status"
+            "*"
         );
         $where = array(
             "status" => 1
