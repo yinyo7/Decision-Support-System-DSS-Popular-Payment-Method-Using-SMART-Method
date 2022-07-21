@@ -3,6 +3,9 @@
 class Dashboard extends CI_Controller
 {
 
+    private $title = "Dashboard";
+    private $module = "dahsboard/";
+
     public function __construct()
     {
         parent::__construct();
@@ -10,7 +13,10 @@ class Dashboard extends CI_Controller
 
     public function index()
     {
-        $data['page'] = 'anggota/v_anggota';
+        $data['title'] = $this->title;
+        $data['module'] = $this->module;
+
+        $data['page'] = 'dashboard/index';
         $this->load->view('struktur/master_template', $data);
     }
 }

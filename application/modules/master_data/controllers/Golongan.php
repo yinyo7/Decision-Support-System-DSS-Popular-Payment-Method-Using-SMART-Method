@@ -28,8 +28,7 @@ class Golongan extends CI_Controller
     public function get_table()
     {
         $select =  array(
-            "golongan",
-            "status"
+            "*",
         );
         $table_config = array(
             "table" => $this->table,

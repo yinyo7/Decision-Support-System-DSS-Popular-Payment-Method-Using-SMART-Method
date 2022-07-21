@@ -25,18 +25,22 @@
             <div class="row">
                 <div class="col-12">
                     <div class="card">
-                        <!-- <div class="card-header">
-                            <h3 class="card-title">DataTable with default features</h3>
-                        </div> -->
+                        <div class="card-header">
+                            <a href="<?= site_url($module . 'manage'); ?>" class="btn btn-sm btn-success">
+                                <i class="fas fa-plus"></i> Tambah Data
+                            </a>
+                        </div>
                         <!-- /.card-header -->
                         <div class="card-body">
                             <table id="table-jenis-transaksi" class="table table-sm table-bordered table-striped">
                                 <thead>
                                     <tr>
                                         <th>No</th>
-                                        <th>Kode Transaksi</th>
-                                        <th>Nama Transaksi</th>
-                                        <th>Status</th>
+                                        <th>Tgl. Transaksi</th>
+                                        <th>No. Transaksi</th>
+                                        <th>Jenis Simpanan</th>
+                                        <th>Anggota</th>
+                                        <th>Jumlah Simpanan</th>
                                         <th>#</th>
                                     </tr>
                                 </thead>

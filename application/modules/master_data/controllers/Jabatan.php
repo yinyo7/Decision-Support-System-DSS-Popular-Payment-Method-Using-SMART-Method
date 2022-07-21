@@ -28,9 +28,7 @@ class Jabatan extends CI_Controller
     public function get_table()
     {
         $select =  array(
-            "code",
-            "name",
-            "status"
+            "*"
         );
         $table_config = array(
             "table" => $this->table,
