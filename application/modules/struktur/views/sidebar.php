@@ -117,23 +117,21 @@
                         </li>
                     </ul>
                 </li>
+
                 <li class="nav-item">
                     <a href="<?= site_url('pengguna/pengguna'); ?>" class="nav-link <?= am('pengguna'); ?>">
                         <i class="nav-icon fas fa-users"></i>
                         <p>Pengguna</p>
                     </a>
                 </li>
+
                 <li class="nav-item">
-                    <p>
-                        <button type="button" onclick="logout();" style="background-color:transparent; outline:none; border:none; color: #A9A9A9; padding-left:17px;">
-                            <i class="nav-icon fas fa-sign-out-alt"></i>
-                            Sign-out
-                        </button>
-                    </p>
+                    <a href="javascript:;" class="nav-link" onclick="logout();">
+                        <i class="nav-icon fas fa-sign-out-alt"></i>
+                        <p>Sign-out</p>
+                    </a>
                 </li>
-            </ul>
-            </li>
-            <!-- Master Data -->
+
             </ul>
         </nav>
         <!-- /.sidebar-menu -->
