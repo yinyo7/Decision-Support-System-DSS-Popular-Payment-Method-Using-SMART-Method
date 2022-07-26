@@ -36,10 +36,9 @@
 									<tr>
 										<th>No</th>
 										<th>No Anggota</th>
-										<th>NIP</th>
 										<th>Nama</th>
+										<th>NIP</th>
 										<th>Status Pegawai</th>
-										<th>Status</th>
 										<th>Aksi</th>
 									</tr>
 								</thead>

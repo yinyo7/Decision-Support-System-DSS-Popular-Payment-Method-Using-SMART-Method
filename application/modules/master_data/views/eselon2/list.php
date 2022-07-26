@@ -82,7 +82,12 @@
                         <input type="text" name="eselon2_name" class="form-control" placeholder="Eselon 2 Name" required>
                     </div>
                     <div class="form-group">
-                        <input type="text" name="eselon1_code" class="form-control" placeholder="Eselon 1 Code">
+                        <select name="eselon1_code" id="eselon1_code" class="form-control" placeholder="list" required>
+                            <option value="">--Eselon 1--</option>
+                            <?php foreach ($e1 as $e) { ?>
+                                <option value="<?= $e->code ?>"><?= $e->eselon1_name ?></option>
+                            <?php } ?>
+                        </select>
                     </div>
                     <div class="form-group">
                         <select name="status" class="form-control" placeholder="list" required>
@@ -118,7 +123,12 @@
                         <input type="text" name="eselon2_name" id="eselon2_name_edit" class="form-control" placeholder="Eselon 2 Name" required>
                     </div>
                     <div class="form-group">
-                        <input type="text" name="eselon1_code" id="eselon1_code_edit" class="form-control" placeholder="Eselon 1 Code">
+                        <select name="eselon1_code" id="eselon1_code_edit" class="form-control" placeholder="list" required>
+                            <option value="">--Eselon 1--</option>
+                            <?php foreach ($e1 as $e) { ?>
+                                <option value="<?= $e->code ?>"><?= $e->eselon1_name ?></option>
+                            <?php } ?>
+                        </select>
                     </div>
                     <div class="form-group">
                         <select name="status" id="status_edit" class="form-control" placeholder="list" required>
