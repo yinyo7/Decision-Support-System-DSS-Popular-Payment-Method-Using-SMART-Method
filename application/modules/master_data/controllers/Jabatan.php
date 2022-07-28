@@ -30,9 +30,16 @@ class Jabatan extends CI_Controller
         $select =  array(
             "*"
         );
+        $order = array(
+            null,
+            "a.code",
+            "a.name",
+            "a.status"
+        );
         $table_config = array(
-            "table" => $this->table,
-            "select" => $select
+            "table" => "$this->table a",
+            "select" => $select,
+            "order" => $order
         );
 
         $list = $this->mg->get_all($table_config);

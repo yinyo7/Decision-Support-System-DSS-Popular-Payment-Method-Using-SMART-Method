@@ -89,6 +89,12 @@
                     </a>
                     <ul class="nav nav-treeview">
                         <li class="nav-item">
+                            <a href="<?= site_url('master_data/daftar_perkiraan'); ?>" class="nav-link <?= am('daftar_perkiraan'); ?>">
+                                <i class="fas fa-caret-right nav-icon"></i>
+                                <p>Daftar Perkiraan</p>
+                            </a>
+                        </li>
+                        <li class="nav-item">
                             <a href="<?= site_url('master_data/status_pegawai'); ?>" class="nav-link <?= am('status_pegawai'); ?>">
                                 <i class="fas fa-caret-right nav-icon"></i>
                                 <p>Status Pegawai</p>
