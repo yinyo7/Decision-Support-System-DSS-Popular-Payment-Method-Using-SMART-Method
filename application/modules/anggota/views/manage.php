@@ -38,15 +38,8 @@
 
                                 <div class="form-group row">
                                     <label for="" class="col-sm-2 col-form-label">No. Anggota</label>
-                                    <div class="col-sm-3">
-                                        <input type="text" name="no_anggota" class="form-control" id="no_anggota" placeholder="No. Anggota" value="<?= (isset($row) ? $row->no_anggota : ""); ?>">
-                                    </div>
-                                </div>
-
-                                <div class="form-group row">
-                                    <label for="" class="col-sm-2 col-form-label">NIP</label>
                                     <div class="col-sm-4">
-                                        <input type="text" name="nip" class="form-control" id="nip" placeholder="NIP" value="<?= (isset($row) ? $row->nip : ""); ?>">
+                                        <input type="text" name="no_anggota" class="form-control" id="no_anggota" placeholder="No. Anggota" value="<?= (isset($row) ? $row->no_anggota : ""); ?>">
                                     </div>
                                 </div>
 
