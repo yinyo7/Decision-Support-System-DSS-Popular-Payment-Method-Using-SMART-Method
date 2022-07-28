@@ -38,7 +38,6 @@
 
                                 <div class="form-group row">
                                     <label for="" class="col-sm-2 col-form-label">No. Anggota</label>
-<<<<<<< HEAD
                                     <div class="col-sm-3">
                                         <input type="text" name="no_anggota" class="form-control" id="no_anggota" placeholder="No. Anggota" value="<?= (isset($row) ? $row->no_anggota : ""); ?>">
                                     </div>
@@ -48,10 +47,6 @@
                                     <label for="" class="col-sm-2 col-form-label">NIP</label>
                                     <div class="col-sm-4">
                                         <input type="text" name="nip" class="form-control" id="nip" placeholder="NIP" value="<?= (isset($row) ? $row->nip : ""); ?>">
-=======
-                                    <div class="col-sm-4">
-                                        <input type="text" name="no_anggota" class="form-control" id="no_anggota" placeholder="No. Anggota" value="<?= (isset($row) ? $row->no_anggota : ""); ?>">
->>>>>>> 43aa121fb11a98faa67265cd0b3c33eb76d4f5d1
                                     </div>
                                 </div>
 
@@ -78,8 +73,6 @@
                                 </div>
 
                                 <div class="form-group row">
-<<<<<<< HEAD
-=======
                                     <label for="" class="col-sm-2 col-form-label">Jenis Kelamin</label>
                                     <div class="col-sm-4">
                                         <select name="jenis_kelamin" id="jenis_kelamin" class="form-control select2 select2-success" data-dropdown-css-class="select2-success">
@@ -119,7 +112,6 @@
                                 </div>
 
                                 <div class="form-group row">
->>>>>>> 43aa121fb11a98faa67265cd0b3c33eb76d4f5d1
                                     <label for="" class="col-sm-2 col-form-label">Status Pegawai</label>
                                     <div class="col-sm-4">
                                         <select name="status_pegawai" id="status_pegawai" class="form-control select2 select2-success" data-dropdown-css-class="select2-success" onchange="getEselon1('#status_pegawai', '#eselon1', '#eselon2', '');">
@@ -197,8 +189,6 @@
                                     </div>
                                 </div>
 
-<<<<<<< HEAD
-=======
                                 <div class="form-group row">
                                     <label for="" class="col-sm-2 col-form-label">Gaji</label>
                                     <div class="col-sm-4">
@@ -261,7 +251,6 @@
                                     <input type="file" name="photo" id="photo" accept="image/png, image/jpeg, image/jpg, image/gif" value="<?= (isset($row) ? $row->photo : ""); ?>">
                                 </div>
 
->>>>>>> 43aa121fb11a98faa67265cd0b3c33eb76d4f5d1
                             </form>
 
                         </div>
@@ -293,8 +282,6 @@
         $('#tanggal_lahir').datetimepicker({
             format: 'DD-MM-YYYY'
         });
-<<<<<<< HEAD
-=======
 
         $('#tmt_masuk').datetimepicker({
             format: 'DD-MM-YYYY'
@@ -303,7 +290,6 @@
         $('#tmt_keluar').datetimepicker({
             format: 'DD-MM-YYYY'
         });
->>>>>>> 43aa121fb11a98faa67265cd0b3c33eb76d4f5d1
     });
 
     <?php if ($type == "edit") { ?>

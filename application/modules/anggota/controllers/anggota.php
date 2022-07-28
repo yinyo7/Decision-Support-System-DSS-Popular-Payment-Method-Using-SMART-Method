@@ -51,11 +51,8 @@ class Anggota extends CI_Controller
         // Form Setting
         $a['type'] = $type;
         $a['status_pegawai'] = $this->gd->get_status_pegawai()->result();
-<<<<<<< HEAD
-=======
         $a['eselon1'] = $this->gd->get_eselon1()->result();
         $a['eselon2'] = $this->gd->get_eselon2()->result();
->>>>>>> 43aa121fb11a98faa67265cd0b3c33eb76d4f5d1
         $a['jabatan'] = $this->gd->get_jabatan()->result();
         $a['golongan'] = $this->gd->get_golongan()->result();
 
@@ -71,12 +68,6 @@ class Anggota extends CI_Controller
         $type = $input['type'];
         $id = $input['id'];
         $no_anggota = $input['no_anggota'];
-<<<<<<< HEAD
-        $nip = $input['nip'];
-        $nama = $input['nama'];
-        $tempat_lahir = $input['tempat_lahir'];
-        $tanggal_lahir = $input['tanggal_lahir'];
-=======
         $nama = $input['nama'];
         $tempat_lahir = $input['tempat_lahir'];
         $tanggal_lahir = $input['tanggal_lahir'];
@@ -85,20 +76,11 @@ class Anggota extends CI_Controller
         $no_npwp = $input['no_npwp'];
         $alamat_ktp = $input['alamat_ktp'];
         $alamat_domisili = $input['alamat_domisili'];
->>>>>>> 43aa121fb11a98faa67265cd0b3c33eb76d4f5d1
         $status_pegawai = $input['status_pegawai'];
         $eselon1 = $input['eselon1'];
         $eselon2 = $input['eselon2'];
         $jabatan = $input['jabatan'];
         $golongan = $input['golongan'];
-<<<<<<< HEAD
-
-        $data['no_anggota'] = $no_anggota;
-        $data['nip'] = $nip;
-        $data['nama'] = $nama;
-        $data['tempat_lahir'] = $tempat_lahir;
-        $data['tanggal_lahir'] = $tanggal_lahir;
-=======
         $gaji = $input['gaji'];
         $no_telp = $input['no_telp'];
         $tmt_masuk = $input['tmt_masuk'];
@@ -116,14 +98,11 @@ class Anggota extends CI_Controller
         $data['no_npwp'] = $no_npwp;
         $data['alamat_ktp'] = $alamat_ktp;
         $data['alamat_domisili'] = $alamat_domisili;
->>>>>>> 43aa121fb11a98faa67265cd0b3c33eb76d4f5d1
         $data['status_pegawai'] = $status_pegawai;
         $data['eselon1'] = $eselon1;
         $data['eselon2'] = $eselon2;
         $data['jabatan'] = $jabatan;
         $data['golongan'] = $golongan;
-<<<<<<< HEAD
-=======
         $data['gaji'] = $gaji;
         $data['no_telp'] = $no_telp;
         $data['tmt_masuk'] = $tmt_masuk;
@@ -132,7 +111,6 @@ class Anggota extends CI_Controller
         $data['photo'] = $photo;
         $data['kondisi_keanggotaan'] = $kondisi_keanggotaan;
 
->>>>>>> 43aa121fb11a98faa67265cd0b3c33eb76d4f5d1
         $data['status'] = 1;
 
         if ($type == "create") {
@@ -160,17 +138,10 @@ class Anggota extends CI_Controller
         $select = array(
             "a.id",
             "a.no_anggota",
-<<<<<<< HEAD
-            "a.nip",
-            "a.nama",
-            "sp.status_name",
-            "a.status",
-=======
             "a.nama",
             "a.nip",
             "e1.eselon1_name",
             "e2.eselon2_name"
->>>>>>> 43aa121fb11a98faa67265cd0b3c33eb76d4f5d1
         );
         $where = array(
             "a.status" => 1
@@ -178,18 +149,6 @@ class Anggota extends CI_Controller
         $order = array(
             null,
             "a.no_anggota",
-<<<<<<< HEAD
-            "a.nip",
-            "a.nama",
-            "a.status_pegawai",
-            "a.status",
-        );
-        $join = array(
-            array(
-                "table" => "tbl_status_pegawai sp",
-                "clause" => "sp.code = a.status_pegawai",
-                "type" => "inner"
-=======
             "a.nama",
             "a.nip",
             "a.eselon1",
@@ -206,7 +165,6 @@ class Anggota extends CI_Controller
                 "table" => "tbl_eselon2 e2",
                 "clause" => "e2.code = a.eselon2",
                 "type" => "left"
->>>>>>> 43aa121fb11a98faa67265cd0b3c33eb76d4f5d1
             )
         );
 
@@ -233,17 +191,10 @@ class Anggota extends CI_Controller
 
             $row[] = $no;
             $row[] = $d->no_anggota;
-<<<<<<< HEAD
-            $row[] = $d->nip;
-            $row[] = $d->nama;
-            $row[] = $d->status_name;
-            $row[] = ($d->status == 1 ? "Aktif" : "Nonaktif");
-=======
             $row[] = $d->nama;
             $row[] = $d->nip;
             $row[] = $d->eselon1_name;
             $row[] = $d->eselon2_name;
->>>>>>> 43aa121fb11a98faa67265cd0b3c33eb76d4f5d1
             $row[] = $btn;
 
             $data[] = $row;
