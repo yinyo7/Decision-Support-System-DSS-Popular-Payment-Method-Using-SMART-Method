@@ -38,7 +38,8 @@
 										<th>No Anggota</th>
 										<th>Nama</th>
 										<th>NIP</th>
-										<th>Status Pegawai</th>
+										<th>Unit Kerja E1</th>
+										<th>Unit Kerja E2</th>
 										<th>Aksi</th>
 									</tr>
 								</thead>

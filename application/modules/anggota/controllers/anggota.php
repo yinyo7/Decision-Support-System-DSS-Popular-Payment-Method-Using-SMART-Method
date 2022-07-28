@@ -140,7 +140,8 @@ class Anggota extends CI_Controller
             "a.no_anggota",
             "a.nama",
             "a.nip",
-            "sp.status_name",
+            "e1.eselon1_name",
+            "e2.eselon2_name"
         );
         $where = array(
             "a.status" => 1
@@ -150,12 +151,19 @@ class Anggota extends CI_Controller
             "a.no_anggota",
             "a.nama",
             "a.nip",
-            "a.status_pegawai",
+            "a.eselon1",
+            "a.eselon2"
         );
+
         $join = array(
             array(
-                "table" => "tbl_status_pegawai sp",
-                "clause" => "sp.code = a.status_pegawai",
+                "table" => "tbl_eselon1 e1",
+                "clause" => "e1.code = a.eselon1",
+                "type" => "left"
+            ),
+            array(
+                "table" => "tbl_eselon2 e2",
+                "clause" => "e2.code = a.eselon2",
                 "type" => "left"
             )
         );
@@ -185,7 +193,8 @@ class Anggota extends CI_Controller
             $row[] = $d->no_anggota;
             $row[] = $d->nama;
             $row[] = $d->nip;
-            $row[] = $d->status_name;
+            $row[] = $d->eselon1_name;
+            $row[] = $d->eselon2_name;
             $row[] = $btn;
 
             $data[] = $row;

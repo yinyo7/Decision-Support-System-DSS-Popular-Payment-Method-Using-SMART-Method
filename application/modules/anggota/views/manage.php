@@ -38,7 +38,7 @@
 
                                 <div class="form-group row">
                                     <label for="" class="col-sm-2 col-form-label">No. Anggota</label>
-                                    <div class="col-sm-3">
+                                    <div class="col-sm-4">
                                         <input type="text" name="no_anggota" class="form-control" id="no_anggota" placeholder="No. Anggota" value="<?= (isset($row) ? $row->no_anggota : ""); ?>">
                                     </div>
                                 </div>
@@ -69,8 +69,9 @@
                                     <label for="" class="col-sm-2 col-form-label">Jenis Kelamin</label>
                                     <div class="col-sm-4">
                                         <select name="jenis_kelamin" id="jenis_kelamin" class="form-control select2 select2-success" data-dropdown-css-class="select2-success">
-                                            <option value="Laki-laki" <?= ($row->jenis_kelamin == "Laki-laki" ? "selected" : ""); ?>>Laki-laki</option>
-                                            <option value="Perempuan" <?= ($row->jenis_kelamin == "Perempuan" ? "selected" : ""); ?>>Perempuan</option>
+                                            <option value="">--Jenis Kelamin--</option>
+                                            <option value="Laki-laki" <?= (isset($row) ? $row->jenis_kelamin == "Laki-laki" ? "selected" : "" : ""); ?>>Laki-laki</option>
+                                            <option value="Perempuan" <?= (isset($row) ? $row->jenis_kelamin == "Perempuan" ? "selected" : "" : ""); ?>>Perempuan</option>
                                         </select>
                                     </div>
                                 </div>
@@ -227,21 +228,20 @@
                                 </div>
 
                                 <div class="form-group row">
-                                    <label for="" class="col-sm-2 col-form-label">Photo</label>
+                                    <label for="" class="col-sm-2 col-form-label">Kondisi Keanggotaan</label>
                                     <div class="col-sm-4">
-                                        <input type="text" name="photo" class="form-control" id="photo" placeholder="Photo" value="<?= (isset($row) ? $row->photo : ""); ?>">
+                                        <select name="kondisi_keanggotaan" id="kondisi_keanggotaan" class="form-control select2 select2-success" data-dropdown-css-class="select2-success">
+                                            <option value="">--Kondisi Keanggotaan--</option>
+                                            <option value="Aktif" <?= (isset($row) ? $row->kondisi_keanggotaan == "Aktif" ? "selected" : "" : ""); ?>>Aktif</option>
+                                            <option value="Pasif" <?= (isset($row) ? $row->kondisi_keanggotaan == "Pasif" ? "selected" : "" : ""); ?>>Pasif</option>
+                                            <option value="Keluar" <?= (isset($row) ? $row->kondisi_keanggotaan == "Keluar" ? "selected" : "" : ""); ?>>Keluar</option>
+                                        </select>
                                     </div>
                                 </div>
 
                                 <div class="form-group row">
-                                    <label for="" class="col-sm-2 col-form-label">Kondisi Keanggotaan</label>
-                                    <div class="col-sm-4">
-                                        <select name="kondisi_keanggotaan" id="kondisi_keanggotaan" class="form-control select2 select2-success" data-dropdown-css-class="select2-success">
-                                            <option value="Aktif" <?= ($row->kondisi_keanggotaan == "Aktif" ? "selected" : ""); ?>>Aktif</option>
-                                            <option value="Pasif" <?= ($row->kondisi_keanggotaan == "Pasif" ? "selected" : ""); ?>>Pasif</option>
-                                            <option value="Keluar" <?= ($row->kondisi_keanggotaan == "Keluar" ? "selected" : ""); ?>>Keluar</option>
-                                        </select>
-                                    </div>
+                                    <label for="">Pilih Photo</label>
+                                    <input type="file" name="photo" id="photo" accept="image/png, image/jpeg, image/jpg, image/gif" value="<?= (isset($row) ? $row->photo : ""); ?>">
                                 </div>
 
                             </form>
