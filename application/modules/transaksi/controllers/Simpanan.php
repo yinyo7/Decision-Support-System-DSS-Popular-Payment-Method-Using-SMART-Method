@@ -65,10 +65,10 @@ class Simpanan extends CI_Controller
         $transaction_date = $input['transaction_date'];
         $transaction_date = strtotime($transaction_date);
         $transaction_code_detail = $input['transaction_code_detail'];
-        $anggota_id = $input['anggota_id'];
+        $no_anggota = $input['no_anggota'];
         $saving_amount = $input['saving_amount'];
 
-        $data['anggota_id'] = $anggota_id;
+        $data['no_anggota'] = $no_anggota;
         $data['transaction_number'] = date("YmdHIs");
         $data['transaction_date'] = $transaction_date;
         $data['transaction_code'] = "01";
@@ -80,7 +80,7 @@ class Simpanan extends CI_Controller
             $id = $this->db->insert_id();
 
             $detail['transaction_id'] = $id;
-            $detail['anggota_id'] = $anggota_id;
+            $detail['no_anggota'] = $no_anggota;
             $detail['amount'] = $saving_amount;
             $detail['transaction_date'] = $transaction_date;
             $detail['created_at'] = time();
@@ -108,45 +108,49 @@ class Simpanan extends CI_Controller
     function get_table()
     {
         $select = array(
-            "ts.id",
-            "ts.anggota_id",
-            "ts.transaction_number",
-            "ts.transaction_date",
-            "ts.transaction_code",
-            "ts.transaction_code_detail",
+            "t.id",
+            "t.transaction_date",
+            "a.no_anggota",
             "a.nama AS nama_anggota",
-            "tss.amount",
             "ttd.name AS jenis_simpanan",
+            "ts.amount",
         );
-        $where = array();
+        $where = array(
+            "t.transaction_code" => "01"
+        );
+        $dOrder = array(
+            "field" => "t.transaction_date",
+            "dir" => "DESC"
+        );
         $order = array(
             null,
-            "code",
-            "name",
-            "status"
+            "t.transaction_date",
+            "a.no_anggota",
+            "a.nama",
         );
         $join = array(
             array(
-                "table" => "transactions_saving tss",
-                "clause" => "tss.transaction_id = ts.id",
+                "table" => "transactions_saving ts",
+                "clause" => "ts.transaction_id = t.id",
                 "type" => "inner"
             ),
             array(
                 "table" => "anggota a",
-                "clause" => "a.id = ts.anggota_id",
+                "clause" => "a.no_anggota = t.no_anggota",
                 "type" => "inner"
             ),
             array(
                 "table" => "transaction_type_detail ttd",
-                "clause" => "ttd.code = ts.transaction_code_detail AND ttd.transaction_code = '01'",
+                "clause" => "ttd.code = t.transaction_code_detail AND ttd.transaction_code = '01'",
                 "type" => "inner"
             )
         );
 
         $table_config = array(
-            "table" => "$this->table ts",
+            "table" => "$this->table t",
             "select" => $select,
             "where" => $where,
+            "dOrder" => $dOrder,
             "order" => $order,
             "join" => $join,
         );
@@ -165,10 +169,10 @@ class Simpanan extends CI_Controller
 
             $row[] = $no;
             $row[] = date("d-m-Y", $d->transaction_date);
-            $row[] = $d->transaction_number;
-            $row[] = $d->jenis_simpanan;
+            $row[] = $d->no_anggota;
             $row[] = $d->nama_anggota;
-            $row[] = $d->amount;
+            $row[] = $d->jenis_simpanan;
+            $row[] = rupiah($d->amount);
             $row[] = $btn;
 
             $data[] = $row;

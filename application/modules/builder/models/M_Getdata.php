@@ -27,6 +27,26 @@ class M_getdata extends CI_Model
         return $this->db->get();
     }
 
+    // Fetch users
+    function getAnggota($searchTerm = "", $selected = "")
+    {
+        // Fetch users
+        $this->db->select('id, no_anggota, nama');
+        $this->db->where("(no_anggota like '%" . $searchTerm . "%' OR nama like '%" . $searchTerm . "%')");
+        ($selected != "" ? $this->db->or_where("no_anggota", $selected) : "");
+        $this->db->order_by('nama', 'asc');
+        $this->db->limit(20);
+        $fetched_records = $this->db->get('anggota');
+        $users = $fetched_records->result_array();
+
+        // Initialize Array with fetched data
+        $data = array();
+        foreach ($users as $user) {
+            $data[] = array("id" => $user['no_anggota'], "text" => $user['no_anggota'] . ' - ' . $user['nama']);
+        }
+        return $data;
+    }
+
     function get_status_pegawai($code = "")
     {
         $this->db->select('*');

@@ -16,9 +16,9 @@ class M_global extends CI_Model
 
         $i = 0;
 
-        foreach ($params['select'] as $item) // loop column 
+        foreach ($params['order'] as $item) // loop column 
         {
-            if ($_POST['search']['value']) // if datatable send POST for search
+            if ($_POST['search']['value'] && $item != "") // if datatable send POST for search
             {
 
                 if ($i === 0) // first loop
@@ -41,12 +41,23 @@ class M_global extends CI_Model
             }
         }
 
+        if (isset($params['where'])) {
+            foreach ($params['where'] as $fw => $vw) {
+                $this->db->where($fw, $vw);
+            }
+        }
+
         if (isset($_POST['order'])) // here order processing
         {
             $this->db->order_by($params['order'][$_POST['order']['0']['column']], $_POST['order']['0']['dir']);
         } else if (isset($this->order)) {
             $order = $this->order;
             $this->db->order_by(key($order), $order[key($order)]);
+        } else {
+            if (isset($params['dOrder'])) {
+                $dOrder = $params['dOrder'];
+                $this->db->order_by($dOrder['field'], $dOrder['dir']);
+            }
         }
 
         if ($_POST['length'] != -1)
@@ -61,9 +72,9 @@ class M_global extends CI_Model
 
         $i = 0;
 
-        foreach ($params['select'] as $item) // loop column 
+        foreach ($params['order'] as $item) // loop column 
         {
-            if ($_POST['search']['value']) // if datatable send POST for search
+            if ($_POST['search']['value'] && $item != "") // if datatable send POST for search
             {
 
                 if ($i === 0) // first loop
@@ -83,6 +94,12 @@ class M_global extends CI_Model
         if (isset($params['join'])) {
             foreach ($params['join'] as $j) {
                 $this->db->join($j['table'], $j['clause'], $j['type']);
+            }
+        }
+
+        if (isset($params['where'])) {
+            foreach ($params['where'] as $fw => $vw) {
+                $this->db->where($fw, $vw);
             }
         }
 
@@ -100,6 +117,18 @@ class M_global extends CI_Model
 
     public function count_all($params)
     {
+        if (isset($params['join'])) {
+            foreach ($params['join'] as $j) {
+                $this->db->join($j['table'], $j['clause'], $j['type']);
+            }
+        }
+
+        if (isset($params['where'])) {
+            foreach ($params['where'] as $fw => $vw) {
+                $this->db->where($fw, $vw);
+            }
+        }
+
         $this->db->from($params['table']);
         return $this->db->count_all_results();
     }
