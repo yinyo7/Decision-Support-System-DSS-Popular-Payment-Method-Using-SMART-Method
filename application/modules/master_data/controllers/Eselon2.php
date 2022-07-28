@@ -20,8 +20,8 @@ class Eselon2 extends CI_Controller
         $data['plugins'] = array('datatables');
         $data['page'] = 'master_data/eselon2/list';
 
-        $this->load->model('M_eselon2');
         $data['list'] = $this->M_eselon2->get_data();
+        $data['e1'] = $this->gd->get_eselon1()->result();
         // $data['join_code_eselon1'] = $this->Eselon2_model->data_join()->result();
 
         $this->load->view('struktur/master_template', $data);
@@ -73,8 +73,9 @@ class Eselon2 extends CI_Controller
         $data = array(
             'code'         => $this->input->post('code'),
             'eselon2_name' => $this->input->post('eselon2_name'),
-            'eselon1_code'  => $this->input->post('eselon1_code'),
-            'status'       => $this->input->post('status')
+            'eselon1_code' => $this->input->post('eselon1_code'),
+            'status'       => $this->input->post('status'),
+            'created_at'   => time()
         );
         $this->db->insert('tbl_eselon2', $data);
         redirect(site_url('master_data/eselon2'));
@@ -95,8 +96,9 @@ class Eselon2 extends CI_Controller
         $data = array(
             'code'         => $this->input->post('code'),
             'eselon2_name' => $this->input->post('eselon2_name'),
-            'eselon1_code'  => $this->input->post('eselon1_code'),
-            'status'       => $this->input->post('status')
+            'eselon1_code' => $this->input->post('eselon1_code'),
+            'status'       => $this->input->post('status'),
+            'updated_at'   => time()
         );
         $this->M_eselon2->update($data, $id);
         redirect(site_url('master_data/eselon2'));

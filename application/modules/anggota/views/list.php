@@ -36,10 +36,17 @@
 									<tr>
 										<th>No</th>
 										<th>No Anggota</th>
+<<<<<<< HEAD
 										<th>NIP</th>
 										<th>Nama</th>
 										<th>Status Pegawai</th>
 										<th>Status</th>
+=======
+										<th>Nama</th>
+										<th>NIP</th>
+										<th>Unit Kerja E1</th>
+										<th>Unit Kerja E2</th>
+>>>>>>> 43aa121fb11a98faa67265cd0b3c33eb76d4f5d1
 										<th>Aksi</th>
 									</tr>
 								</thead>

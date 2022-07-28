@@ -32,12 +32,12 @@
 
                         <div class="card-body">
                             <div>
-                                <button class="btn btn-success" data-toggle="modal" data-target="#myModalAdd">
+                                <button class="btn btn-sm btn-success" data-toggle="modal" data-target="#myModalAdd">
                                     <i class="fas fa-plus"></i>
-                                    Tambah
+                                    Tambah eselon2
                                 </button>
                             </div>
-                            <table id="table-eselon2" class="table table-bordered table-striped" style="table-layout:fixed;">
+                            <table id="table-eselon2" class="table table-sm table-bordered table-striped" style="table-layout:fixed;">
                                 <thead>
                                     <tr>
                                         <th>No</th>
@@ -82,7 +82,12 @@
                         <input type="text" name="eselon2_name" class="form-control" placeholder="Eselon 2 Name" required>
                     </div>
                     <div class="form-group">
-                        <input type="text" name="eselon1_code" class="form-control" placeholder="Eselon 1 Code">
+                        <select name="eselon1_code" id="eselon1_code" class="form-control" placeholder="list" required>
+                            <option value="">--Eselon 1--</option>
+                            <?php foreach ($e1 as $e) { ?>
+                                <option value="<?= $e->code ?>"><?= $e->eselon1_name ?></option>
+                            <?php } ?>
+                        </select>
                     </div>
                     <div class="form-group">
                         <select name="status" class="form-control" placeholder="list" required>
@@ -118,7 +123,12 @@
                         <input type="text" name="eselon2_name" id="eselon2_name_edit" class="form-control" placeholder="Eselon 2 Name" required>
                     </div>
                     <div class="form-group">
-                        <input type="text" name="eselon1_code" id="eselon1_code_edit" class="form-control" placeholder="Eselon 1 Code">
+                        <select name="eselon1_code" id="eselon1_code_edit" class="form-control" placeholder="list" required>
+                            <option value="">--Eselon 1--</option>
+                            <?php foreach ($e1 as $e) { ?>
+                                <option value="<?= $e->code ?>"><?= $e->eselon1_name ?></option>
+                            <?php } ?>
+                        </select>
                     </div>
                     <div class="form-group">
                         <select name="status" id="status_edit" class="form-control" placeholder="list" required>
@@ -171,7 +181,7 @@
 
             "responsive": true,
             "lengthChange": false,
-            "autoWidth": true,
+            "autoWidth": false,
             // "buttons": ["copy", "csv", "excel", "pdf", "print", "colvis"]
         }).buttons().container().appendTo('#table-eselon2_wrapper .col-md-6:eq(0)');
     }

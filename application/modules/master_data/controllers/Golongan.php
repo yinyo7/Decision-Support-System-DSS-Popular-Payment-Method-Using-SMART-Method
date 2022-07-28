@@ -20,7 +20,6 @@ class Golongan extends CI_Controller
         $data['plugins'] = array('datatables');
         $data['page'] = 'master_data/golongan/list';
 
-        $this->load->model('M_golongan');
         $data['list'] = $this->M_golongan->get_data();
 
         $this->load->view('struktur/master_template', $data);
@@ -69,7 +68,8 @@ class Golongan extends CI_Controller
     { //function simpan data
         $data = array(
             'golongan' => $this->input->post('golongan'),
-            'status'   => $this->input->post('status')
+            'status'   => $this->input->post('status'),
+            'created_at' => time()
         );
         $this->db->insert('tbl_golongan', $data);
         redirect(site_url('master_data/golongan'));
@@ -89,7 +89,8 @@ class Golongan extends CI_Controller
         $id = $this->input->post('id');
         $data = array(
             'golongan' => $this->input->post('golongan'),
-            'status'   => $this->input->post('status')
+            'status'   => $this->input->post('status'),
+            'updated_at' => time()
         );
         $this->M_golongan->update($data, $id);
         redirect(site_url('master_data/golongan'));

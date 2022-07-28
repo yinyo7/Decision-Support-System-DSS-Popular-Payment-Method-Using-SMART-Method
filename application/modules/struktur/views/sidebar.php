@@ -140,7 +140,6 @@
                         <p>Sign-out</p>
                     </a>
                 </li>
-                <!-- Master Data -->
             </ul>
         </nav>
         <!-- /.sidebar-menu -->

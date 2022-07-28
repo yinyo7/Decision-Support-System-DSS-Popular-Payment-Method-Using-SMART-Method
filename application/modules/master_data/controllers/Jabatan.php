@@ -20,7 +20,6 @@ class Jabatan extends CI_Controller
         $data['plugins'] = array('datatables');
         $data['page'] = 'master_data/jabatan/list';
 
-        $this->load->model('M_jabatan');
         $data['list'] = $this->M_jabatan->get_data();
 
         $this->load->view('struktur/master_template', $data);
@@ -69,9 +68,10 @@ class Jabatan extends CI_Controller
     function save()
     { //function simpan data
         $data = array(
-            'code'         => $this->input->post('code'),
-            'name' => $this->input->post('name'),
-            'status'       => $this->input->post('status')
+            'code'       => $this->input->post('code'),
+            'name'       => $this->input->post('name'),
+            'status'     => $this->input->post('status'),
+            'created_at' => time()
         );
         $this->db->insert('tbl_jabatan', $data);
         redirect(site_url('master_data/jabatan'));
@@ -90,9 +90,10 @@ class Jabatan extends CI_Controller
     {
         $id = $this->input->post('id');
         $data = array(
-            'code'         => $this->input->post('code'),
-            'name' => $this->input->post('name'),
-            'status'       => $this->input->post('status')
+            'code'       => $this->input->post('code'),
+            'name'       => $this->input->post('name'),
+            'status'     => $this->input->post('status'),
+            'updated_at' => time()
         );
         $this->M_jabatan->update($data, $id);
         redirect(site_url('master_data/jabatan'));

@@ -30,7 +30,7 @@
                         </div> -->
                         <!-- /.card-header -->
                         <div class="card-body">
-                            <table id="table-jenis-transaksi" class="table table-bordered table-striped">
+                            <table id="table-jenis-transaksi" class="table table-sm table-bordered table-striped">
                                 <thead>
                                     <tr>
                                         <th>No</th>
@@ -79,7 +79,7 @@
 
             "responsive": true,
             "lengthChange": false,
-            "autoWidth": true,
+            "autoWidth": false,
             // "buttons": ["copy", "csv", "excel", "pdf", "print", "colvis"]
         }).buttons().container().appendTo('#table-jenis-transaksi_wrapper .col-md-6:eq(0)');
     });
