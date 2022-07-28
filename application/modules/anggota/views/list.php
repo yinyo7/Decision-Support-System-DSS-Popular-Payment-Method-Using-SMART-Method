@@ -36,10 +36,10 @@
 									<tr>
 										<th>No</th>
 										<th>No Anggota</th>
-										<th>NIP</th>
 										<th>Nama</th>
-										<th>Status Pegawai</th>
-										<th>Status</th>
+										<th>NIP</th>
+										<th>Unit Kerja E1</th>
+										<th>Unit Kerja E2</th>
 										<th>Aksi</th>
 									</tr>
 								</thead>

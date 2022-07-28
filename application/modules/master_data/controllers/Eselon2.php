@@ -21,6 +21,7 @@ class Eselon2 extends CI_Controller
         $data['page'] = 'master_data/eselon2/list';
 
         $data['list'] = $this->M_eselon2->get_data();
+        $data['e1'] = $this->gd->get_eselon1()->result();
         // $data['join_code_eselon1'] = $this->Eselon2_model->data_join()->result();
 
         $this->load->view('struktur/master_template', $data);

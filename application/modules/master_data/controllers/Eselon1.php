@@ -21,7 +21,7 @@ class Eselon1 extends CI_Controller
         $data['page'] = 'master_data/eselon1/list';
 
         $data['list'] = $this->M_eselon1->get_data();
-
+        $data['sp'] = $this->gd->get_status_pegawai()->result();
 
         $this->load->view('struktur/master_template', $data);
     }

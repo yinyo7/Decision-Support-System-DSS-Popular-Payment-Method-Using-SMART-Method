@@ -38,15 +38,8 @@
 
                                 <div class="form-group row">
                                     <label for="" class="col-sm-2 col-form-label">No. Anggota</label>
-                                    <div class="col-sm-3">
-                                        <input type="text" name="no_anggota" class="form-control" id="no_anggota" placeholder="No. Anggota" value="<?= (isset($row) ? $row->no_anggota : ""); ?>">
-                                    </div>
-                                </div>
-
-                                <div class="form-group row">
-                                    <label for="" class="col-sm-2 col-form-label">NIP</label>
                                     <div class="col-sm-4">
-                                        <input type="text" name="nip" class="form-control" id="nip" placeholder="NIP" value="<?= (isset($row) ? $row->nip : ""); ?>">
+                                        <input type="text" name="no_anggota" class="form-control" id="no_anggota" placeholder="No. Anggota" value="<?= (isset($row) ? $row->no_anggota : ""); ?>">
                                     </div>
                                 </div>
 
@@ -69,6 +62,45 @@
                                                 <div class="input-group-text"><i class="fa fa-calendar"></i></div>
                                             </div>
                                         </div>
+                                    </div>
+                                </div>
+
+                                <div class="form-group row">
+                                    <label for="" class="col-sm-2 col-form-label">Jenis Kelamin</label>
+                                    <div class="col-sm-4">
+                                        <select name="jenis_kelamin" id="jenis_kelamin" class="form-control select2 select2-success" data-dropdown-css-class="select2-success">
+                                            <option value="">--Jenis Kelamin--</option>
+                                            <option value="Laki-laki" <?= (isset($row) ? $row->jenis_kelamin == "Laki-laki" ? "selected" : "" : ""); ?>>Laki-laki</option>
+                                            <option value="Perempuan" <?= (isset($row) ? $row->jenis_kelamin == "Perempuan" ? "selected" : "" : ""); ?>>Perempuan</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div class="form-group row">
+                                    <label for="" class="col-sm-2 col-form-label">NIP</label>
+                                    <div class="col-sm-4">
+                                        <input type="text" name="nip" class="form-control" id="nip" placeholder="NIP" value="<?= (isset($row) ? $row->nip : ""); ?>">
+                                    </div>
+                                </div>
+
+                                <div class="form-group row">
+                                    <label for="" class="col-sm-2 col-form-label">No. NPWP</label>
+                                    <div class="col-sm-4">
+                                        <input type="text" name="no_npwp" class="form-control" id="no_npwp" placeholder="No. NPWP" value="<?= (isset($row) ? $row->no_npwp : ""); ?>">
+                                    </div>
+                                </div>
+
+                                <div class="form-group row">
+                                    <label for="" class="col-sm-2 col-form-label">Alamat KTP</label>
+                                    <div class="col-sm-4">
+                                        <input type="text" name="alamat_ktp" class="form-control" id="alamat_ktp" placeholder="Alamat KTP" value="<?= (isset($row) ? $row->alamat_ktp : ""); ?>">
+                                    </div>
+                                </div>
+
+                                <div class="form-group row">
+                                    <label for="" class="col-sm-2 col-form-label">Alamat Domisili</label>
+                                    <div class="col-sm-4">
+                                        <input type="text" name="alamat_domisili" class="form-control" id="alamat_domisili" placeholder="Alamat Domisili" value="<?= (isset($row) ? $row->alamat_domisili : ""); ?>">
                                     </div>
                                 </div>
 
@@ -150,6 +182,68 @@
                                     </div>
                                 </div>
 
+                                <div class="form-group row">
+                                    <label for="" class="col-sm-2 col-form-label">Gaji</label>
+                                    <div class="col-sm-4">
+                                        <input type="text" name="gaji" class="form-control" id="gaji" placeholder="Gaji" value="<?= (isset($row) ? $row->gaji : ""); ?>">
+                                    </div>
+                                </div>
+
+                                <div class="form-group row">
+                                    <label for="" class="col-sm-2 col-form-label">No. Telp</label>
+                                    <div class="col-sm-4">
+                                        <input type="text" name="no_telp" class="form-control" id="no_telp" placeholder="No Telp" value="<?= (isset($row) ? $row->no_telp : ""); ?>">
+                                    </div>
+                                </div>
+
+                                <div class="form-group row">
+                                    <label for="" class="col-sm-2 col-form-label">TMT Masuk</label>
+                                    <div class="col-sm-2">
+                                        <div class="input-group date" id="tmt_masuk" data-target-input="nearest">
+                                            <input type="text" name="tmt_masuk" class="form-control datetimepicker-input" data-target="#tmt_masuk" value="<?= (isset($row) ? date("d-m-Y", strtotime($row->tmt_masuk)) : ""); ?>">
+                                            <div class="input-group-append" data-target="#tmt_masuk" data-toggle="datetimepicker">
+                                                <div class="input-group-text"><i class="fa fa-calendar"></i></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="form-group row">
+                                    <label for="" class="col-sm-2 col-form-label">TMT Keluar</label>
+                                    <div class="col-sm-2">
+                                        <div class="input-group date" id="tmt_keluar" data-target-input="nearest">
+                                            <input type="text" name="tmt_keluar" class="form-control datetimepicker-input" data-target="#tmt_keluar" value="<?= (isset($row) ? date("d-m-Y", strtotime($row->tmt_keluar)) : ""); ?>">
+                                            <div class="input-group-append" data-target="#tmt_keluar" data-toggle="datetimepicker">
+                                                <div class="input-group-text"><i class="fa fa-calendar"></i></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="form-group row">
+                                    <label for="" class="col-sm-2 col-form-label">No. Rekening</label>
+                                    <div class="col-sm-4">
+                                        <input type="text" name="no_rekening" class="form-control" id="no_rekening" placeholder="No Rekening" value="<?= (isset($row) ? $row->no_rekening : ""); ?>">
+                                    </div>
+                                </div>
+
+                                <div class="form-group row">
+                                    <label for="" class="col-sm-2 col-form-label">Kondisi Keanggotaan</label>
+                                    <div class="col-sm-4">
+                                        <select name="kondisi_keanggotaan" id="kondisi_keanggotaan" class="form-control select2 select2-success" data-dropdown-css-class="select2-success">
+                                            <option value="">--Kondisi Keanggotaan--</option>
+                                            <option value="Aktif" <?= (isset($row) ? $row->kondisi_keanggotaan == "Aktif" ? "selected" : "" : ""); ?>>Aktif</option>
+                                            <option value="Pasif" <?= (isset($row) ? $row->kondisi_keanggotaan == "Pasif" ? "selected" : "" : ""); ?>>Pasif</option>
+                                            <option value="Keluar" <?= (isset($row) ? $row->kondisi_keanggotaan == "Keluar" ? "selected" : "" : ""); ?>>Keluar</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div class="form-group row">
+                                    <label for="">Pilih Photo</label>
+                                    <input type="file" name="photo" id="photo" accept="image/png, image/jpeg, image/jpg, image/gif" value="<?= (isset($row) ? $row->photo : ""); ?>">
+                                </div>
+
                             </form>
 
                         </div>
@@ -179,6 +273,14 @@
         $('.select2').select2();
 
         $('#tanggal_lahir').datetimepicker({
+            format: 'DD-MM-YYYY'
+        });
+
+        $('#tmt_masuk').datetimepicker({
+            format: 'DD-MM-YYYY'
+        });
+
+        $('#tmt_keluar').datetimepicker({
             format: 'DD-MM-YYYY'
         });
     });
