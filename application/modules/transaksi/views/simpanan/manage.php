@@ -49,6 +49,18 @@
                                 </div>
 
                                 <div class="form-group row">
+                                    <label for="" class="col-sm-2 col-form-label">Anggota</label>
+                                    <div class="col-sm-4">
+                                        <select name="no_anggota" class="form-control select2-success" id="selAnggota" data-dropdown-css-class="select2-success">
+                                            <option value="">--Anggota--</option>
+                                            <?php if (isset($row)) { ?>
+                                                <option value="<?= $row->no_anggota; ?>" selected><?= $row->no_anggota; ?> - <?= $row->nama_anggota; ?></option>
+                                            <?php } ?>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div class="form-group row">
                                     <label for="" class="col-sm-2 col-form-label">Jenis Simpanan</label>
                                     <div class="col-sm-4">
                                         <select name="transaction_code_detail" class="form-control select2 select2-success" data-dropdown-css-class="select2-success">
@@ -67,27 +79,14 @@
                                 </div>
 
                                 <div class="form-group row">
-                                    <label for="" class="col-sm-2 col-form-label">Anggota</label>
-                                    <div class="col-sm-4">
-                                        <select name="anggota_id" class="form-control select2 select2-success" data-dropdown-css-class="select2-success">
-                                            <option value="">--Anggota--</option>
-                                            <?php foreach ($anggota as $ang) {
-                                                $s = "";
-                                                if (isset($row)) {
-                                                    if ($row->anggota_id == $ang->id) {
-                                                        $s = "selected";
-                                                    }
-                                                } ?> ?>
-                                                <option value="<?= $ang->id; ?>" <?= $s; ?>><?= $ang->nama; ?></option>
-                                            <?php } ?>
-                                        </select>
-                                    </div>
-                                </div>
-
-                                <div class="form-group row">
                                     <label for="" class="col-sm-2 col-form-label">Jumlah Simpanan</label>
-                                    <div class="col-sm-4">
-                                        <input type="text" name="saving_amount" class="form-control" id="saving_amount" placeholder="Jumlah Simpanan" value="<?= (isset($row) ? $row->amount : 0) ?>">
+                                    <div class="col-sm-2">
+                                        <div class="input-group">
+                                            <div class="input-group-prepend">
+                                                <span class="input-group-text">Rp.</span>
+                                            </div>
+                                            <input type="text" name="saving_amount" class="form-control" id="saving_amount" placeholder="Jumlah Simpanan" value="<?= (isset($row) ? $row->amount : 0); ?>" oninput="this.value = Math.abs(this.value);">
+                                        </div>
                                     </div>
                                 </div>
 
@@ -118,6 +117,27 @@
     $(function() {
         //Initialize Select2 Elements
         $('.select2').select2()
+
+        $("#selAnggota").select2({
+            ajax: {
+                url: '<?= site_url('builder/getdata/getAnggota'); ?>',
+                type: "post",
+                dataType: 'json',
+                delay: 250,
+                data: function(params) {
+                    return {
+                        searchTerm: params.term,
+                        selected: "<?= (isset($row) ? $row->no_anggota : ""); ?>"
+                    };
+                },
+                processResults: function(response) {
+                    return {
+                        results: response
+                    };
+                },
+                cache: true
+            }
+        });
 
         $('#transaction_date').datetimepicker({
             format: 'DD-MM-YYYY'

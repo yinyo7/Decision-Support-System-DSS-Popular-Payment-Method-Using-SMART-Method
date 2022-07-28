@@ -37,9 +37,9 @@
                                     <tr>
                                         <th>No</th>
                                         <th>Tgl. Transaksi</th>
-                                        <th>No. Transaksi</th>
+                                        <th>No. Anggota</th>
+                                        <th>Nama Anggota</th>
                                         <th>Jenis Simpanan</th>
-                                        <th>Anggota</th>
                                         <th>Jumlah Simpanan</th>
                                         <th>#</th>
                                     </tr>
@@ -74,10 +74,13 @@
                 "targets": [0],
                 "orderable": false,
             }, {
-                "targets": [3],
+                "targets": [4],
                 "orderable": false,
             }, {
-                "targets": [4],
+                "targets": [5],
+                "orderable": false,
+            }, {
+                "targets": [6],
                 "orderable": false,
             }],
 

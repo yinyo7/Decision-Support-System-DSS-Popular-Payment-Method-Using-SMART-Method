@@ -56,4 +56,16 @@ class Getdata extends CI_Controller
             echo '<option value="' . $d->code . '" ' . $s . '>' . $d->eselon2_name . '</option>';
         }
     }
+
+    public function getAnggota()
+    {
+        // Search term
+        $searchTerm = $this->input->post('searchTerm');
+        $selected = $this->input->post('selected');
+
+        // Get users
+        $response = $this->gd->getAnggota($searchTerm, $selected);
+
+        echo json_encode($response);
+    }
 }

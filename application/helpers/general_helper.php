@@ -18,6 +18,13 @@ function am($c)
     return $class;
 }
 
+function rupiah($angka)
+{
+
+    $hasil_rupiah = "Rp. " . number_format($angka, 0, ',', '.');
+    return $hasil_rupiah;
+}
+
 // DEBUGGING
 function display($array)
 {

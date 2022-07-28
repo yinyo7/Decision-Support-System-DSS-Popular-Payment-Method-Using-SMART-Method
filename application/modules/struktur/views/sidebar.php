@@ -70,7 +70,7 @@
                         </li>
 
                         <li class="nav-item">
-                            <a href="<?= site_url('master_data/transaction_type'); ?>" class="nav-link">
+                            <a href="<?= site_url('transaksi/pinjaman'); ?>" class="nav-link <?= am('pinjaman'); ?>">
                                 <i class="fas fa-hand-holding-medical nav-icon"></i>
                                 <p>Pinjaman</p>
                             </a>
