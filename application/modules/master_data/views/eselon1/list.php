@@ -44,7 +44,7 @@
                                         <th>Code</th>
                                         <th>Eselon 1 Name</th>
                                         <th>Status Code</th>
-                                        <th>Status</th>
+                                        <!-- <th>Status</th> -->
                                         <th>#</th>
                                     </tr>
                                 </thead>

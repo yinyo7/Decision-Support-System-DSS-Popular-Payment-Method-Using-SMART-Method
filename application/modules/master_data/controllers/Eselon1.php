@@ -6,6 +6,7 @@ class Eselon1 extends CI_Controller
 
     public $title = "Eselon 1";
     public $table = "tbl_eselon1";
+    private $module = "master_data/eselon1/";
 
     public function __construct()
     {
@@ -16,7 +17,7 @@ class Eselon1 extends CI_Controller
 
     public function index()
     {
-        $data['title'] = $this->title;
+        $data['title'] = "Eselon1";
         $data['plugins'] = array('datatables');
         $data['page'] = 'master_data/eselon1/list';
 
@@ -26,11 +27,24 @@ class Eselon1 extends CI_Controller
         $this->load->view('struktur/master_template', $data);
     }
 
+    public function getp2($id_p1)
+    {
+        $data['title'] = "Eselon2";
+        $data['plugins'] = array('datatables');
+        $data['page'] = 'master_data/eselon1/list_p2';
+
+        $data['list'] = $this->M_eselon1->get_data();
+        $data['id_p1'] = $id_p1;
+
+        $this->load->view('struktur/master_template', $data);
+    }
+
     public function get_table()
     {
         $select =  array(
             "*",
         );
+        $where = array();
         $order = array(
             null,
             "a.code",
@@ -41,7 +55,8 @@ class Eselon1 extends CI_Controller
         $table_config = array(
             "table" => "$this->table a",
             "select" => $select,
-            "order" => $order
+            "order" => $order,
+            "where" => $where
 
         );
 
@@ -52,16 +67,77 @@ class Eselon1 extends CI_Controller
             $no++;
             $row = array();
 
+            $eselon1_name =
+                '
+            <a href="' . site_url($this->module . 'getp2/' . $d->code) . '" >' . $d->eselon1_name . '</a>';
+
+
             $btn = '
             <button title="ubah" type="button" class="edit_record btn btn-primary btn-sm" onclick="edit_data(' . $d->id . ')"><i class="fas fa-edit"></i></button>
             <button title="hapus" type="button" class="hapus_record btn btn-danger btn-sm" onclick="delete_data(' . $d->id . ')"><i class="fas fa-trash"></i></button>';
 
             $row[] = $no;
             $row[] = $d->code;
-            $row[] = $d->eselon1_name;
+            $row[] = $eselon1_name;
             $row[] = $d->status_code;
-            $row[] = $d->status == 1 ? "Aktif" : "Nonaktif";
+            // $row[] = $d->status == 1 ? "Aktif" : "Nonaktif";
             $row[] = $btn;
+
+            $data[] = $row;
+        }
+
+        $output = array(
+            "draw" => $_POST['draw'],
+            "recordsTotal" => $this->mg->count_all($table_config),
+            "recordsFiltered" => $this->mg->count_filtered($table_config),
+            "data" => $data,
+        );
+        //output to json format
+        echo json_encode($output);
+    }
+
+    public function get_table_p2()
+    {
+        $id_p1 = $this->input->post('id_p1');
+
+        $select =  array(
+            "*",
+        );
+        $where = array(
+            "a.eselon1_code" => $id_p1
+        );
+        $order = array(
+            null,
+            "a.code",
+            "a.eselon2_name",
+            "a.eselon1_code",
+        );
+        $table_config = array(
+            "table" => "tbl_eselon2 a",
+            "select" => $select,
+            "order" => $order,
+            "where" => $where
+        );
+
+        $list = $this->mg->get_all($table_config);
+        $data = array();
+        $no = $_POST['start'];
+        foreach ($list as $d) {
+            $no++;
+            $row = array();
+
+            $eselon2_name =
+                '
+            <a href="' . site_url($this->module . 'getp3/' . $d->code) . '" >' . $d->eselon2_name . '</a>';
+
+            $btn = '
+            <button title="ubah" type="button" class="edit_record btn btn-primary btn-sm" onclick="edit_data(' . $d->id . ')"><i class="fas fa-edit"></i></button>
+            <button title="hapus" type="button" class="hapus_record btn btn-danger btn-sm" onclick="delete_data(' . $d->id . ')"><i class="fas fa-trash"></i></button>';
+
+            $row[] = $no;
+            $row[] = $d->eselon2_name;
+            $row[] = $d->code;
+            // $row[] = $btn;
 
             $data[] = $row;
         }
