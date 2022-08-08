@@ -34,7 +34,7 @@
                             <div>
                                 <button type="button" onclick="javascript:history.back()" class=" btn btn-sm btn-success">
                                     <i class="fas fa-arrow-left"></i>
-                                    Kembali ke eselon1
+                                    Kembali ke eselon 1
                                 </button>
                             </div>
                             <table id="table-eselon1" class="table table-sm table-bordered table-striped" style="table-layout:fixed;">

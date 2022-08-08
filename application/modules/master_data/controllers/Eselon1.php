@@ -17,7 +17,7 @@ class Eselon1 extends CI_Controller
 
     public function index()
     {
-        $data['title'] = "Eselon1";
+        $data['title'] = "Eselon 1";
         $data['plugins'] = array('datatables');
         $data['page'] = 'master_data/eselon1/list';
 
@@ -29,7 +29,7 @@ class Eselon1 extends CI_Controller
 
     public function getp2($id_p1)
     {
-        $data['title'] = "Eselon2";
+        $data['title'] = "Eselon 2";
         $data['plugins'] = array('datatables');
         $data['page'] = 'master_data/eselon1/list_p2';
 
@@ -42,7 +42,11 @@ class Eselon1 extends CI_Controller
     public function get_table()
     {
         $select =  array(
-            "*",
+            "a.id",
+            "a.eselon1_name",
+            "a.code AS code_eselon1",
+            "b.code",
+            "b.status_name"
         );
         $where = array();
         $order = array(
@@ -52,11 +56,19 @@ class Eselon1 extends CI_Controller
             "a.status_code",
             "a.status"
         );
+        $join = array(
+            array(
+                "table" => "tbl_status_pegawai b",
+                "clause" => "a.status_code = b.code",
+                "type" => "left"
+            ),
+        );
         $table_config = array(
             "table" => "$this->table a",
             "select" => $select,
             "order" => $order,
-            "where" => $where
+            "where" => $where,
+            "join" => $join
 
         );
 
@@ -69,7 +81,7 @@ class Eselon1 extends CI_Controller
 
             $eselon1_name =
                 '
-            <a href="' . site_url($this->module . 'getp2/' . $d->code) . '" >' . $d->eselon1_name . '</a>';
+            <a href="' . site_url($this->module . 'getp2/' . $d->code_eselon1) . '" >' . $d->eselon1_name . '</a>';
 
 
             $btn = '
@@ -77,9 +89,9 @@ class Eselon1 extends CI_Controller
             <button title="hapus" type="button" class="hapus_record btn btn-danger btn-sm" onclick="delete_data(' . $d->id . ')"><i class="fas fa-trash"></i></button>';
 
             $row[] = $no;
-            $row[] = $d->code;
+            $row[] = $d->code_eselon1;
             $row[] = $eselon1_name;
-            $row[] = $d->status_code;
+            $row[] = $d->status_name;
             // $row[] = $d->status == 1 ? "Aktif" : "Nonaktif";
             $row[] = $btn;
 

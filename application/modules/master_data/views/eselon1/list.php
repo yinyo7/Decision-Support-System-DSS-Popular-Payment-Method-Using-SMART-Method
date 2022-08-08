@@ -34,7 +34,7 @@
                             <div>
                                 <button class="btn btn-sm btn-success" data-toggle="modal" data-target="#myModalAdd">
                                     <i class="fas fa-plus"></i>
-                                    Tambah eselon1
+                                    Tambah eselon 1
                                 </button>
                             </div>
                             <table id="table-eselon1" class="table table-sm table-bordered table-striped" style="table-layout:fixed;">
@@ -43,8 +43,7 @@
                                         <th>No</th>
                                         <th>Code</th>
                                         <th>Eselon 1 Name</th>
-                                        <th>Status Code</th>
-                                        <!-- <th>Status</th> -->
+                                        <th>Status Pegawai</th>
                                         <th>#</th>
                                     </tr>
                                 </thead>

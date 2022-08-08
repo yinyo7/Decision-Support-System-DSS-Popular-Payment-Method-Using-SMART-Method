@@ -299,6 +299,33 @@ class Daftar_perkiraan extends CI_Controller
     {
         $id = $this->input->post('id');
 
+        $r = $this->db->query("SELECT * FROM tbl_perkiraan1 WHERE id = '$id' ")->row();
+
+        echo json_encode($r);
+    }
+
+    function edit2()
+    {
+        $id = $this->input->post('id');
+
+        $r = $this->db->query("SELECT * FROM tbl_perkiraan2 WHERE id = '$id' ")->row();
+
+        echo json_encode($r);
+    }
+
+    function edit3()
+    {
+        $id = $this->input->post('id');
+
+        $r = $this->db->query("SELECT * FROM tbl_perkiraan3 WHERE id = '$id' ")->row();
+
+        echo json_encode($r);
+    }
+
+    function edit4()
+    {
+        $id = $this->input->post('id');
+
         $r = $this->db->query("SELECT * FROM tbl_perkiraan4 WHERE id = '$id' ")->row();
 
         echo json_encode($r);
@@ -318,6 +345,27 @@ class Daftar_perkiraan extends CI_Controller
     }
 
     public function delete()
+    {
+        $id = $this->input->post('id');
+        $where  = ['id' => $id];
+        $cek = $this->M_daftar_perkiraan->delete('tbl_perkiraan1', $where);
+    }
+
+    public function delete2()
+    {
+        $id = $this->input->post('id');
+        $where  = ['id' => $id];
+        $cek = $this->M_daftar_perkiraan->delete('tbl_perkiraan2', $where);
+    }
+
+    public function delete3()
+    {
+        $id = $this->input->post('id');
+        $where  = ['id' => $id];
+        $cek = $this->M_daftar_perkiraan->delete('tbl_perkiraan3', $where);
+    }
+
+    public function delete4()
     {
         $id = $this->input->post('id');
         $where  = ['id' => $id];

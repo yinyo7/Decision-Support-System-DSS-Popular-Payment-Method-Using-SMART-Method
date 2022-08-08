@@ -32,9 +32,9 @@
 
                         <div class="card-body">
                             <div>
-                                <button class="btn btn-sm btn-success" data-toggle="modal" data-target="#myModalAdd">
-                                    <i class="fas fa-plus"></i>
-                                    Tambah Daftar Perkiraan
+                                <button type="button" onclick="javascript:history.back()" class=" btn btn-sm btn-success">
+                                    <i class="fas fa-arrow-left"></i>
+                                    Kembali
                                 </button>
                             </div>
                             <table id="table-daftar-perkiraan" class="table table-sm table-bordered table-striped" style="table-layout:fixed;">
@@ -185,7 +185,7 @@
             /* Read more about isConfirmed, isDenied below */
             if (result.isConfirmed) {
                 $.ajax({
-                    url: '<?php echo site_url('master_data/daftar_perkiraan/delete'); ?>',
+                    url: '<?php echo site_url('master_data/daftar_perkiraan/delete2'); ?>',
                     method: 'post',
                     data: {
                         id: id
@@ -203,7 +203,7 @@
 
     function edit_data(id) {
         $.ajax({
-            url: "<?php echo site_url('master_data/daftar_perkiraan/edit'); ?>",
+            url: "<?php echo site_url('master_data/daftar_perkiraan/edit2'); ?>",
             type: "POST",
             data: {
                 id: id
