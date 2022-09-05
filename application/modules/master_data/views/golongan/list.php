@@ -42,6 +42,7 @@
                                     <tr>
                                         <th>No</th>
                                         <th>Golongan</th>
+                                        <th>Simpanan Pokok</th>
                                         <th>Status</th>
                                         <th>#</th>
                                     </tr>
@@ -77,6 +78,9 @@
                         <input type="text" name="golongan" class="form-control" placeholder="Golongan" required>
                     </div>
                     <div class="form-group">
+                        <input type="text" name="pokok" class="form-control" placeholder="Simpanan Pokok" required>
+                    </div>
+                    <div class="form-group">
                         <select name="status" class="form-control" placeholder="list" required>
                             <option value="1">Aktif</option>
                             <option value="0">Nonaktif</option>
@@ -107,6 +111,9 @@
                         <input type="text" name="golongan" id="golongan_edit" class="form-control" placeholder="Golongan" required>
                     </div>
                     <div class="form-group">
+                        <input type="text" name="pokok" id="pokok_edit" class="form-control" placeholder="Simpnan Pokok" required>
+                    </div>
+                    <div class="form-group">
                         <select name="status" id="status_edit" class="form-control" placeholder="list" required>
                             <option value="1">Aktif</option>
                             <option value="0">Nonaktif</option>
@@ -126,9 +133,11 @@
 <script>
     $('#table-golongan').on('click', '.edit_record', function() {
         var golongan = $(this).data('golongan');
+        var pokok = $(this).data('pokok');
         var status = $(this).data('status');
         $('#ModalUpdate').modal('show');
         $('[name="golongan"]').val(golongan);
+        $('[name="pokok"]').val(pokok);
         $('[name="status"]').val(status);
     });
 </script>
@@ -197,6 +206,7 @@
             success: function(r) {
                 $('#id_edit').val(r.id);
                 $('#golongan_edit').val(r.golongan);
+                $('#pokok_edit').val(r.pokok);
                 $('#status_edit').val(r.status);
             }
         });

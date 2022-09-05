@@ -33,6 +33,7 @@ class Golongan extends CI_Controller
         $order = array(
             null,
             "a.golongan",
+            "a.pokok",
             "a.status"
         );
         $table_config = array(
@@ -54,6 +55,7 @@ class Golongan extends CI_Controller
 
             $row[] = $no;
             $row[] = $d->golongan;
+            $row[] = $d->pokok;
             $row[] = $d->status == 1 ? "Aktif" : "Nonaktif";
             $row[] = $btn;
 
@@ -74,6 +76,7 @@ class Golongan extends CI_Controller
     { //function simpan data
         $data = array(
             'golongan' => $this->input->post('golongan'),
+            'pokok' => $this->input->post('pokok'),
             'status'   => $this->input->post('status'),
             'created_at' => time()
         );
@@ -95,6 +98,7 @@ class Golongan extends CI_Controller
         $id = $this->input->post('id');
         $data = array(
             'golongan' => $this->input->post('golongan'),
+            'pokok' => $this->input->post('pokok'),
             'status'   => $this->input->post('status'),
             'updated_at' => time()
         );
