@@ -3,71 +3,57 @@ defined('BASEPATH') or exit('No direct script access allowed');
 
 class Login extends CI_Controller
 {
-    public $title = "Halaman login";
-    function __construct()
-    {
-        parent::__construct();
+	public function __construct()
+	{
+		parent::__construct();
+	}
 
-        $this->load->model('m_login');
-        $this->load->library('form_validation');
-    }
+	public function index()
+	{
+		$this->load->view('v_login');
+	}
 
-    public function index()
-    {
-        if ($this->session->userdata('logged_in')) {
-            redirect(site_url('dashboard'));
-            exit();
-        }
+	public function cek_login()
+	{
+		if ($this->session->userdata('logged_in')) {
+			redirect('dashboard');
+			exit();
+		}
 
-        $this->form_validation->set_rules('username', 'Username', 'trim|required');
-        $this->form_validation->set_rules('password', 'Password', 'trim|required');
+		$username = $this->input->post("username");
+		$password = $this->input->post("password");
+		$md5 = md5($password);
 
-        if ($this->form_validation->run() == false) {
-            $data['title'] = $this->title;
-            $this->load->view('v_login', $data);
-        } else {
-            $this->_login();
-        }
-    }
+		$data_login = $this->db->query("SELECT * FROM t_users WHERE username = '$username'")->row();
 
-    private function _login()
-    {
-        $username = $this->input->post('username');
-        $password = $this->input->post('password');
+		if ($data_login->password == $md5) {
+			$data = [
+				'id' => $data_login->id,
+				'nama' => $data_login->nama,
+				'username' => $data_login->username,
+				'alamat' => $data_login->alamat,
+				'kontak' => $data_login->kontak,
+				'roles' => $data_login->roles
+			];
 
-        $where = array(
-            'username' => $username,
-        );
+			$this->session->set_userdata('logged_in', true);
+			$this->session->set_userdata($data);
 
-        $user = $this->m_login->cek_data_login("tbl_user", $where)->row_array();
+			redirect('Dashboard');
+		} else {
+			$this->session->set_flashdata('message', '<div class="alert alert-danger" role="alert">
+			Username atau Password yang anda masukan salah</div>');
+			redirect('Login');
+			exit();
+		}
+	}
 
-        if ($user) {
-            if (md5($password) == $user['password']) {
-                $data = [
-                    'logged_in' => true,
-                    'id' => $user['id'],
-                    'username' => $user['username'],
-                    'name' => $user['name'],
-                    'image' => $user['image']
-                ];
-                $this->session->set_userdata($data);
-                redirect('dashboard');
-            } else {
-                $this->session->set_flashdata('message', '<div class="alert alert-danger" role="alert">
-                Password yang anda masukan salah</div>');
-                redirect('login');
-            }
-        }
-    }
+	public function logout()
+	{
+		$this->session->sess_destroy();
 
-    public function logout()
-    {
-        $this->session->sess_destroy();
-
-        $this->session->set_flashdata('message', '<div class="alert alert-success" role="alert">
+		$this->session->set_flashdata('message', '<div class="alert alert-success" role="alert">
         Anda berhasil logout</div>');
-        redirect('login');
-
-        // $this->session-session_destroy()
-    }
+		redirect('login');
+	}
 }

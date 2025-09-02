@@ -1,15 +1,24 @@
 <?php
-    if(!$this->session->userdata('logged_in')) {
-        redirect(site_url('login'));
-        exit();
-    }
+// Pastikan ini adalah file PHP
+defined('BASEPATH') or exit('No direct script access allowed');
 
-    $this->load->view('header');
-    
-    $this->load->view('topbar');
+// Periksa apakah pengguna sudah login
+if (!$this->session->userdata('logged_in')) {
+	redirect(site_url('Login'));
+	exit();
+}
 
-    $this->load->view($page);
-    
-    $this->load->view('sidebar');
+// Muat bagian header
+$this->load->view('header');
 
-    $this->load->view('footer');
+// Muat bagian topbar
+$this->load->view('topbar');
+
+// Muat halaman konten utama
+$this->load->view($page);
+
+// Muat bagian sidebar
+$this->load->view('sidebar');
+
+// Muat bagian footer
+$this->load->view('footer');
